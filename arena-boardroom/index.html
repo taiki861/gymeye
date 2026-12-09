@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="description" content="ARENA BOARDROOM：CEO・COO・CTO・CFOの4人のAIが経営会議で本気の議論。">
+<title>ARENA BOARDROOM LIVE 13.0 — AI経営リサーチ</title>
+<script src="https://js.puter.com/v2/" defer></script>
+<style>
+.strategySelect{display:block;width:100%;max-width:100%;margin:7px 0 6px;border:1px solid #dfe4ee;border-radius:12px;padding:12px;font-size:14px;font-weight:700;color:#26334b;background:#f9fbff}
+.guideCaption{font-size:11px;color:#73839b;margin:0 0 15px;line-height:1.6}
+.ledgerBox{border:1px solid #dce6ee;background:#f7fbff;border-radius:12px;padding:12px;margin:14px 0}
+.ledgerBox>b{font-size:12px;display:block;margin-bottom:9px;color:#315879}
+.ledgerLine{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e2ecf2;padding:7px 0;font-size:11px}
+.ledgerLine strong{font-weight:700;color:#496276}.ledgerLine span{color:#68819a;text-align:right}
+.ledgerGaps{margin:8px 0 0;color:#846646;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+
+:root{--bg:#f5f5f7;--white:#fff;--text:#1d1d1f;--secondary:#6e6e73;--line:#e6e6eb;--blue:#0071e3;--blueSoft:#edf5ff;--mint:#047a5d;--mintSoft:#eaf8f2;--amber:#a25d12;--amberSoft:#fff5e8;--purple:#6657c9;--purpleSoft:#f1efff;--shadow:0 15px 60px rgba(20,25,40,.042)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:-apple-system-body;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:14px}button,textarea,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;cursor:not-allowed}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #83bfff;outline-offset:3px}.hidden{display:none!important}.shell{max-width:1230px;padding:0 30px;margin:auto}.top{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.7px}.mark{width:30px;height:30px;border-radius:9px;background:#1d1d1f;color:white;display:grid;place-items:center;font-size:22px;line-height:1}.topright{display:flex;align-items:center;gap:12px}.testbadge{font-size:11px;color:#4e4e55;background:#ececf1;border-radius:40px;padding:5px 10px;font-weight:750}.navbutton{border:0;background:transparent;font-size:13px;color:#3b3b43;font-weight:700;padding:8px}.app{padding-bottom:90px}.hero{text-align:center;padding:70px 0 31px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:800}.hero h1{font-size:clamp(34px,5.1vw,65px);letter-spacing:-2.8px;line-height:1.14;margin:16px 0 14px;font-weight:800}.hero h1 span{color:#8b8b91}.hero p{color:var(--secondary);font-size:16px;margin:0 auto;max-width:660px}.surface{border:1px solid var(--line);border-radius:23px;background:#fff;box-shadow:var(--shadow)}.composer{max-width:790px;margin:auto;padding:30px}.kicker{font-size:11px;color:#888891;letter-spacing:1.4px;font-weight:800}.composer h2{margin:7px 0 17px;font-size:23px;letter-spacing:-.6px}.topics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.topic{border:1px solid #e6e6ec;background:#fafafa;color:#44444c;font-size:12px;font-weight:650;border-radius:30px;padding:9px 13px}.topic:hover{border-color:var(--blue);color:var(--blue)}label.label{display:block;font-size:12px;font-weight:760;color:#55555a;margin:13px 0 7px}textarea{display:block;width:100%;resize:vertical;min-height:119px;padding:15px 16px;border:1px solid #e0e0e6;border-radius:14px;background:#fbfbfd;outline:none;color:var(--text);font-size:15px;line-height:1.6}textarea:focus,input:focus{border-color:#7ab4ec;box-shadow:0 0 0 3px #e7f2fe}.optional{min-height:72px;font-size:14px}.settingsRow{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.segmented{display:flex;gap:3px;border-radius:12px;padding:4px;background:#f0f0f2}.segmented button{border:0;border-radius:9px;background:transparent;padding:9px 16px;font-size:12px;font-weight:750;color:#686870}.segmented button.selected{background:#fff;color:#1d1d1f;box-shadow:0 1px 6px #00000010}.note{color:#81818b;font-size:12px}.composeActions{border-top:1px solid #eeeeef;display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:19px;padding-top:19px;flex-wrap:wrap}.primary{border:1px solid var(--blue);border-radius:13px;color:#fff;background:var(--blue);padding:13px 21px;font-weight:790;font-size:14px;white-space:nowrap}.primary:hover{background:#0064ca}.subtle{border:1px solid #dedee5;border-radius:12px;color:#32323b;background:#fff;padding:12px 16px;font-weight:750;font-size:13px}.subtle:hover{background:#fafafa}.muted{color:var(--secondary)}.statusTiny{display:flex;gap:8px;align-items:center;font-size:12px;color:#777781}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#c2c2ca}.dot.ok{background:#27a673}.bottomTip{text-align:center;margin:18px auto 0;max-width:770px;color:#8a8992;font-size:12px}.arenaHeading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:33px 0 21px}.arenaHeading h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;line-height:1.35;margin:7px 0 9px;max-width:810px}.arenaHeading .submeta{color:var(--secondary);font-size:12px}.arenaGrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}.stage{overflow:hidden}.stageHeader{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}.liveTag{font-size:11px;font-weight:820;letter-spacing:.8px;display:inline-flex;align-items:center;gap:8px}.liveTag .dot{background:var(--blue)}.stageStatus{font-size:12px;color:#777781;font-weight:660}.fighters{display:grid;grid-template-columns:1fr auto 1fr;gap:11px;align-items:center;padding:22px 22px;border-bottom:1px solid var(--line)}.fighter{display:flex;align-items:center;gap:11px;min-width:0}.fighter.right{justify-content:flex-end;text-align:right}.avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;font-size:21px;font-weight:850;flex-shrink:0}.aavatar{background:var(--mintSoft);color:var(--mint)}.bavatar{background:var(--amberSoft);color:var(--amber)}.fighter strong{font-size:15px;display:block}.fighter small{color:#88888f;font-size:11px;display:block}.versus{color:#a8a8ad;font-size:12px;font-weight:900}.timeline{min-height:310px;max-height:66vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding:25px 19px;background:linear-gradient(180deg,#fff,#fcfcfd)}.introMessage{text-align:center;padding:53px 19px;color:#8a8991}.introMessage b{color:#323237;font-size:15px;display:block;margin-bottom:10px}.speech{display:flex;align-items:flex-start;gap:10px;margin:0 0 21px;animation:appear .25s ease-out}.speech.B{flex-direction:row-reverse}.miniAvatar{width:33px;height:33px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;font-size:13px;font-weight:850}.speech .bubble{min-width:0;max-width:83%;background:#f4f8f7;border:1px solid #e5f0ec;border-radius:5px 18px 18px 18px;padding:15px 17px}.speech.B .bubble{background:#fff8ef;border-color:#f6e9d5;border-radius:18px 5px 18px 18px}.speaker{font-weight:790;font-size:12px;color:#16795c;display:flex;justify-content:space-between;gap:14px}.speech.B .speaker{color:#a2611f}.speech .time{font-weight:550;color:#9a9aa1;white-space:nowrap}.speech .body{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px}.speech .phase{font-size:10px;color:#84848e;font-weight:650;margin-top:9px}.cursor{display:inline-block;width:6px;height:14px;background:var(--blue);vertical-align:middle;margin-left:4px;animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:0}}@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.intervention{max-width:600px;margin:0 auto 17px;text-align:center;font-size:12px;color:#7562b0;background:#f5f2ff;border:1px solid #e9e4ff;border-radius:12px;padding:10px}.stageFooter{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:13px 18px;border-top:1px solid var(--line);flex-wrap:wrap}.stageFooter .tiny{font-size:11px;color:#9a9aa2}.controls{display:flex;gap:7px;flex-wrap:wrap}.control{border:1px solid #e1e1e7;background:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:780;color:#43434b}.control:hover{background:#f5f5f7}.control.blue{color:var(--blue);border-color:#b8d9fa;background:#f0f7ff}.side{display:flex;flex-direction:column;gap:14px}.panel{padding:19px}.panel .heading{font-size:15px;font-weight:850;margin:0 0 10px;letter-spacing:-.2px}.panel p{font-size:12px;color:#76767e;line-height:1.65;margin:0 0 12px}.cue{display:block;width:100%;text-align:left;background:#fafafa;border:1px solid #ededf0;border-radius:11px;font-size:13px;font-weight:760;padding:12px;margin-bottom:8px;color:#41414a}.cue:hover{border-color:#b7a8ff;color:#604bad;background:#f8f6ff}.cue.on{border-color:var(--purple);background:var(--purpleSoft);color:#5440a5}.cue small{display:block;font-size:11px;color:#898894;font-weight:500;margin-top:4px}.side input{width:100%;border:1px solid #e2e2e8;background:#fafafa;border-radius:10px;padding:11px;outline:none;margin:2px 0 9px;font-size:12px}.observer{background:#fbfaff;border:1px solid #eae8f5;border-radius:11px;padding:11px;font-size:12px;color:#5c5675}.observer strong{display:block;margin-bottom:5px;color:#343049}.outcome{padding:22px 23px;margin-top:17px}.outcomeHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.outcome h2{font-size:20px;letter-spacing:-.5px;margin:8px 0 12px}.outcomeContent{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}.outcome .disclaimer{font-size:11px;color:#92919a;margin-top:16px}.history{padding-top:55px}.history h2{font-size:20px;letter-spacing:-.6px}.historygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:11px}.historyCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left}.historyCard strong{display:block;font-size:13px;margin-bottom:7px;line-height:1.5}.historyCard span{font-size:11px;color:#888891}.historyCard:hover{border-color:#92bde9}.overlay{position:fixed;inset:0;background:#1d1d1f85;z-index:50;display:grid;place-items:center;padding:18px}.modal{background:white;border-radius:22px;padding:26px;max-width:500px;width:100%;box-shadow:0 30px 100px #0003}.modal h2{margin:0 0 14px;font-size:22px}.modal p,.modal li{color:#585861;font-size:13px;line-height:1.75}.modal .end{display:flex;justify-content:flex-end;margin-top:17px}.notice{padding:11px 13px;background:#fff5ef;color:#99552c;font-size:12px;border-radius:11px}.empty{color:#929199;padding:22px;text-align:center;font-size:13px}footer{border-top:1px solid #e1e1e4;text-align:center;color:#9b9ba3;padding:23px 0;font-size:11px}@media(max-width:850px){.shell{padding:0 18px}.arenaGrid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.hero{padding:52px 0 24px}.arenaHeading{padding:25px 0 16px}}@media(max-width:600px){.shell{padding:0 13px}.top{height:66px}.hero{padding:43px 0 22px}.hero h1{letter-spacing:-1.75px}.hero p{font-size:14px}.composer{padding:19px;border-radius:17px}.composer h2{font-size:20px}.settingsRow{align-items:flex-start}.composeActions{align-items:stretch}.composeActions .primary{width:100%}.arenaHeading{display:block}.arenaHeading .controls{margin-top:14px}.fighters{padding:15px 12px}.fighter{gap:7px}.avatar{height:34px;width:34px;border-radius:11px;font-size:15px}.fighter strong{font-size:12px}.fighter small{font-size:10px}.timeline{padding:17px 11px;max-height:60vh;min-height:260px}.speech .bubble{max-width:88%;padding:12px}.speech{gap:7px}.speaker{gap:6px}.speech .body{font-size:13px}.stageFooter{padding:12px}.stageFooter .controls{width:100%}.stageFooter .control{flex:1}.side{grid-template-columns:1fr}.panel{padding:18px}.outcome{padding:19px}.testbadge{font-size:10px}.logo{font-size:17px}}
+:root {--role1:#2268c7;--role2:#cc742c;--role3:#7754c7;--role4:#00816e}
+body{background:#f7f8fb}
+.logo .brand-sub{font-size:10px;letter-spacing:1.1px;color:#8f919a;font-weight:800;margin-left:4px}
+.mark{background:#181a21}
+.hero{padding-top:53px}
+.hero h1{letter-spacing:-2.1px}
+.rolePreview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:790px;margin:26px auto 18px}
+.execCard{position:relative;border:1px solid #e6e8ee;background:#fff;border-radius:19px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:17px 7px 13px;min-width:0;transition:transform .18s,box-shadow .18s,border-color .18s}
+.execCard.active{border-color:#a3b7db;box-shadow:0 0 0 3px #edf3ff,0 15px 35px #5a6c9b17;transform:translateY(-4px)}
+.execCard.needFix{border-color:#dca66b;box-shadow:0 0 0 2px #fff0d9}
+.execCard strong{font-size:17px;line-height:1.2;letter-spacing:.2px}
+.execCard small{font-size:11px;text-align:center;color:#81838c}
+.execCard .roleCount{font-size:10px;font-weight:700;color:#a0a1ab}
+.bot{--bc:#3982d4;--bh:#eaf3ff;position:relative;width:65px;height:62px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 5px 5px #1111110a)}
+.bot:before{content:"";position:absolute;width:37px;height:36px;border-radius:13px 13px 12px 12px;background:var(--bh);border:3px solid var(--bc);top:13px;left:13px}
+.bot:after{content:"";position:absolute;top:1px;left:31px;width:3px;height:11px;background:var(--bc);border-radius:2px}
+.bot .eyes{position:absolute;top:26px;left:23px;width:7px;height:7px;background:var(--bc);border-radius:50%;box-shadow:18px 0 0 var(--bc);z-index:1}
+.bot .mouth{position:absolute;top:38px;left:30px;width:12px;height:4px;border-bottom:2px solid var(--bc);border-radius:50%;z-index:1}
+.bot .antenna{position:absolute;top:0;left:28px;width:9px;height:9px;border-radius:50%;background:var(--bc)}
+.bot .ear1,.bot .ear2{position:absolute;background:var(--bc);height:14px;width:5px;top:27px;border-radius:4px}
+.bot .ear1{left:8px}.bot .ear2{right:8px}
+.bot.coo{--bc:#de8b3e;--bh:#fff0dd}.bot.cto{--bc:#855bda;--bh:#f3ecff}.bot.cfo{--bc:#21a18b;--bh:#e3f8f2}
+.bot.mini{width:35px;height:35px;margin:0;transform:scale(.59);transform-origin:center center;flex-shrink:0}
+.meetingTop{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:20px;border-bottom:1px solid var(--line);background:#fff}
+.meetingTop .execCard{padding:10px 4px 8px;gap:2px;border-radius:13px;box-shadow:none!important}
+.meetingTop .bot{transform:scale(.72);margin:-7px 0 -4px}
+.meetingTop .execCard small{font-size:10px}.meetingTop .execCard strong{font-size:13px}
+.timeline{max-height:63vh;min-height:320px}
+.speech{flex-direction:row!important;align-items:flex-start;gap:10px}
+.speech .bubble{background:#fafbfd;border:1px solid #e6ecf7;border-radius:6px 16px 16px 16px;max-width:min(91%,690px);padding:13px 16px}
+.speech.coo .bubble{background:#fffaf3;border-color:#f4e8d8}
+.speech.cto .bubble{background:#faf7ff;border-color:#ebe3fa}
+.speech.cfo .bubble{background:#f4fdf9;border-color:#dcefe8}
+.speech .speaker{color:#2268c7}.speech.coo .speaker{color:#c57c2e}.speech.cto .speaker{color:#7754c7}.speech.cfo .speaker{color:#00816e}
+.speech .avatarTiny{height:34px;width:34px;display:grid;place-items:center;border-radius:12px;font-size:10px;font-weight:900;flex-shrink:0;background:#e7f1ff;color:#2268c7}
+.speech.coo .avatarTiny{background:#fff0dd;color:#bd741c}.speech.cto .avatarTiny{background:#f1eaff;color:#7754c7}.speech.cfo .avatarTiny{background:#e5f8ef;color:#048472}
+.chair{display:flex;gap:10px;background:#f0f4fb;border:1px solid #dee7f6;border-radius:15px;padding:16px;margin:0 8px 20px;animation:appear .2s ease}
+.chairIcon{font-size:18px;width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#dfeafb;flex-shrink:0}
+.chair .chairName{font-size:12px;font-weight:850;color:#526998;margin-bottom:6px}
+.chair .chairText{white-space:pre-wrap;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.execStatus{font-size:11px;color:#878b94;margin-top:6px;text-align:center}
+.cueTarget{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 11px}
+.cueTarget button{border:1px solid #e4e5e9;background:#fafafa;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:780;color:#6f7180}
+.cueTarget button.selected{background:#eaf3ff;border-color:#94b6e5;color:#185aab}
+.qualityInfo{background:#f8f9fc;padding:12px;border-radius:12px;border:1px solid #e8eaf1;font-size:12px;line-height:1.8;color:#5d6571}
+.outcomeContent{font-size:14px;line-height:1.9}
+.outcomeHead{align-items:center}
+.outcome h2{margin-top:10px}
+.activeStatus{background:#f1f5fb;border:1px solid #e3ebf4;padding:10px 13px;border-radius:11px;margin:14px 0;font-size:12px;color:#61708e;line-height:1.65}
+.activeStatus b{color:#384b70}
+@media(max-width:600px){.rolePreview{gap:7px;margin:19px auto 13px}.rolePreview .execCard{border-radius:13px;padding:10px 2px 10px}.rolePreview .bot{transform:scale(.68);margin:-6px auto -10px}.rolePreview .execCard strong{font-size:13px}.rolePreview .execCard small{font-size:10px}.meetingTop{padding:12px 9px;gap:6px}.meetingTop .execCard{padding:8px 2px 6px}.meetingTop .execCard strong{font-size:11px}.meetingTop .execCard small{font-size:9px}.meetingTop .bot{transform:scale(.6);margin:-10px 0 -11px}.speech .bubble{max-width:89%}.stageHeader{padding:12px}.chair{margin:0 0 15px;padding:11px}.hero{padding-top:35px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+.researchPromise{display:flex;gap:9px;padding:13px 15px;border:1px solid #d7e6f6;border-radius:13px;background:#f0f6fd;margin:19px 0 12px;align-items:flex-start;flex-wrap:wrap}
+.researchPromise b{font-size:13px;color:#225da5;white-space:nowrap}.researchPromise span{color:#50667d;font-size:12px;line-height:1.7}
+.settingsRow select{background:white;border:1px solid #dfe2e9;color:#22304b;border-radius:10px;padding:9px 15px;font-weight:800;font-size:12px}
+.discipline{border:1px solid #e6e8ed;border-radius:12px;background:#fafbfd;padding:12px 14px;margin:10px 0 15px;font-size:11px;line-height:1.7;color:#647082}
+.discipline span{display:block;font-size:12px;font-weight:850;color:#303b4d;margin-bottom:4px}
+.reviewNode{border:1px solid #dedcf7;background:#f6f5ff;color:#393568;border-radius:13px;padding:14px 15px;margin:12px 8px 18px;font-size:12px;line-height:1.8}
+.reviewNode b{display:block;margin-bottom:4px;color:#6553b7;font-size:12px}.reviewNode small{display:block;color:#716e91;margin-top:8px;font-size:11px}
+.researchNode{border:1px solid #dce8df;border-radius:13px;background:#f3fbf7;padding:14px 15px;margin:10px 8px 18px;color:#315b4a;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.researchNode b{display:block;margin-bottom:8px;color:#0a7152;font-size:12px}.researchLinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.researchLinks a{font-size:11px;color:#166f59;border:1px solid #cce0d7;padding:4px 7px;border-radius:8px;text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.researchStats{display:flex;gap:10px;margin:12px 0}.researchStats>div{flex:1;display:flex;flex-direction:column;gap:2px;background:#f7f9fc;padding:10px 11px;border-radius:11px;border:1px solid #e5eaf1;min-width:0}.researchStats b{font-size:13px;word-break:break-word;color:#33445e}.researchStats small{font-size:10px;color:#8995a7}.mutedSmall{font-size:11px;color:#868d99;line-height:1.7}
+.sourcePanel{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto}.sourceItem{color:#216c98;font-size:11px;overflow-wrap:anywhere;text-decoration:none;background:#f6faff;border:1px solid #e1eafa;padding:7px 9px;border-radius:7px}
+.checkItem{border-bottom:1px solid #e8e9ed;padding:8px 0;display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:9px}.checkStatus{font-size:10px;border-radius:5px;padding:3px 6px;background:#eaeaf0;color:#697084}.checkStatus.PASS{background:#edf9f3;color:#087a5d}.checkStatus.FAIL{background:#fff1e9;color:#a14e18}
+.safetyBar{margin-top:15px;padding-top:10px;align-items:center}.safetyBar label{font-size:11px;color:#707784}.safetyBar select{font-size:11px}
+@media(max-width:600px){.researchPromise{flex-direction:column}.reviewNode,.researchNode{margin-left:0;margin-right:0}.researchStats{flex-direction:column}}
+
+.knowledgeLibrary{padding:26px;margin:20px 0 28px}.knowledgeLibrary h2{margin:9px 0;font-size:22px}.knowledgeLibrary>p{color:#637080;line-height:1.7;font-size:13px;max-width:840px}
+.knowledgeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}.knowledgeGroup{padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;min-width:0}
+.knowledgeGroup h3{font-size:13px;color:#31496a;margin:0 0 10px}.knowledgeLink{display:block;text-decoration:none;color:#293f59;border-top:1px solid #e4eaf0;padding:8px 4px;line-height:1.45}.knowledgeLink b{display:block;font-size:12px}.knowledgeLink small{display:block;margin-top:3px;color:#607184;font-size:11px;line-height:1.6}.knowledgeLink:hover b{text-decoration:underline}
+@media(max-width:600px){.knowledgeLibrary{padding:15px}.knowledgeGrid{grid-template-columns:1fr 1fr;gap:8px}.knowledgeGroup{padding:8px}.knowledgeLink small{font-size:10px}}
+</style></head><body>
+<div class="shell">
+<header class="top"><div class="logo"><span class="mark">✳</span> ARENA <span class="brand-sub">BOARDROOM</span></div><div class="topright"><span class="testbadge">RESEARCH 12.0</span><button class="navbutton" id="howBtn">使い方</button></div></header>
+<main class="app">
+<section id="startView">
+<div class="hero"><div class="eyebrow">GLOBAL RESEARCH. JAPAN-FIRST VALIDATION.</div><h1>海外の先行モデルも、<br><span>日本で勝てるかまで調べ抜く。</span></h1><p>海外の先行事例と日本の需要を別々に調べ、CEO・COO・CTO・CFOが反証する。<br>話した回数ではなく、証拠と未解決課題で進める経営リサーチ。</p></div>
+<div class="rolePreview" id="previewRoles"></div>
+<div class="surface composer"><div class="kicker">START A BOARD MEETING</div><h2>どの事業を調査・検証する？</h2>
+<div class="topics"><button class="topic" data-topic="business">新規事業を検証</button><button class="topic" data-topic="pricing">料金・収益モデル</button><button class="topic" data-topic="go">GO / NO-GO判断</button></div>
+<label class="label" for="strategySelect">調査の進め方</label>
+<select id="strategySelect" class="strategySelect"><option value="import" selected>海外の先行例 → 日本展開の可能性を検証</option><option value="japan">日本の困りごと → 海外の解決策を探索</option><option value="verify">現在の事業案を厳格に審査</option></select>
+<div class="guideCaption">開始時に3つの調査を分担実行。海外で成功していても、日本需要は別途確認します。</div>
+<label class="label" for="topicInput">議題</label><textarea id="topicInput" maxlength="2600" placeholder="例：4体のAIが経営会議をするサービスを日本で立ち上げたい。誰がいくらで買う？"></textarea>
+<label class="label" for="rulesInput">絶対に守る条件（任意）</label><textarea id="rulesInput" class="optional" maxlength="1400" placeholder="例：日本市場が前提。初期資金10万円以内。国内競合と既存支出を確認。普通のAIとの差別化は必須。"></textarea>
+<div class="researchPromise"><b>● 事業リサーチモード</b><span>海外の事例＋日本の課題＋国内競合を分担調査 → 役員の反論 → 独立審査。<br>結論が足りなければ次の検証へ進みます。</span></div>
+<div class="settingsRow"><div><b>AI利用の安全停止（再開可能）</b><div class="note">発言の上限ではありません。AIの呼出回数がここに達したら一時停止します。料金保護のための設定です。</div></div><select id="budgetSelect"><option value="30">30回</option><option value="48" selected>48回</option><option value="80">80回</option></select></div>
+<div class="discipline"><span>守る研究規律</span><div>条件を固定 ／ 3領域の調査 ／ 二次検索で反証 ／ 規律違反を記録 ／ 進展しない議論は中断</div></div>
+
+<div id="connectionCheck" style="background:#eff9ff;border:1px solid #b7dff8;border-radius:14px;padding:13px 14px;margin:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+  <button type="button" id="probeBtn" style="appearance:none;background:#086dc0;color:white;border:0;border-radius:11px;padding:11px 16px;cursor:pointer;font-weight:750;font-size:13px">① Puter AIに接続</button>
+  <span id="probeResult" style="color:#34536c;font-size:12px;flex:1;min-width:175px">本番モードはPuterでログインして使います。まず1回テストすると接続の問題を切り分けられます。</span>
+  <button type="button" id="publishBtn" style="background:white;color:#086dc0;border:1px solid #8ac7ea;border-radius:11px;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer">② 公開URLを発行</button>
+  <span id="publishResult" style="font-size:12px;min-width:175px">公開すると誰でもこのアプリ画面を開けます（会議履歴はアップロードしません）。</span>
+</div>
+<div class="composeActions"><div class="statusTiny"><span class="dot" id="sdkDot"></span><span id="sdkStatus">AIへの接続を確認中</span></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="subtle" id="demoBtn">操作デモ（検索なし）</button><button class="primary" id="liveBtn" disabled title="まず「Puter AIに接続」で本物のAIから応答を確認してください">実AIでリサーチ開始 ↗</button></div></div></div>
+<section class="surface knowledgeLibrary"><div class="kicker">CURATED STARTUP PLAYBOOKS · 22 SOURCES</div><h2>役員AIの判断に使う公開知見</h2><p>Y Combinator・Paul Graham・Stripe・Sequoia・a16z・経済産業省などの公式資料から、役職別の評価軸を組み込んだ。著名人本人のAIではなく、知見を要約したルーブリック。最新の市場事実はWeb調査で別途検証する。</p><div class="knowledgeGrid" id="knowledgeGrid"></div></section>
+<div class="bottomTip">デモは架空サンプルで検索なし。実AI接続には localhost での起動またはHTTPS公開と、Puterログインが必要。Web検索を行いますが、出典原文や事業の実需は最終的に確認してください。Puterの利用枠・料金条件が適用されます。</div>
+</section>
+<section id="arenaView" class="hidden"><div class="arenaHeading"><div><div class="eyebrow">LIVE BOARDROOM</div><h1 id="arenaTopic">—</h1><div class="submeta" id="arenaMeta">—</div></div><div class="controls"><button class="subtle" id="newBtn">＋ 新しい会議</button><button class="subtle" id="copyBtn">会議録を保存</button></div></div>
+<div class="arenaGrid"><div><div class="surface stage"><div class="stageHeader"><span class="liveTag"><span class="dot" id="liveDot"></span><span id="liveStatus">準備中</span></span><span class="stageStatus" id="stageStatus">—</span></div>
+<div class="meetingTop" id="meetingRoles"></div><div class="timeline" id="timeline" aria-live="polite"><div class="introMessage"><b>これから経営会議が始まります</b>4体の役員AIが独立した意見を出し、互いに反論します。</div></div>
+<div class="stageFooter"><span class="tiny" id="footerInfo">ルールを守って調査・反証します</span><div class="controls"><button class="control" id="pauseBtn">⏸ 一時停止</button><button class="control blue hidden" id="resumeBtn">▶ 再開</button><button class="control" id="finishBtn">ここまでの評価を見る</button></div></div></div>
+<div class="surface outcome hidden" id="outcome"><div class="outcomeHead"><div class="kicker">INDEPENDENT REVIEW</div><div class="controls"><button class="control" id="extendBtn">＋ 調査を続ける</button><button class="control" id="rejudgeBtn">最新の評価を見る</button></div></div><h2>審査AIの結論</h2><div class="outcomeContent" id="outcomeContent"></div><div class="disclaimer">審査はAIによる評価であり、実需や掲載URLの原文を完全に検証したものではありません。最終判断は創業者自身で行ってください。</div></div></div>
+<aside class="side"><div class="surface panel"><div class="kicker">FOUNDER CONTROL</div><h2 class="heading" style="margin-top:8px">創業者として介入</h2><p>次の役員発言に、会議方針を渡せます。初回4発言は独立分析。その後は司会・審査の指示に従って再検証します。</p>
+<div class="cueTarget" id="targetBar"><button class="selected" data-target="ALL">全員</button><button data-target="CEO">CEO</button><button data-target="COO">COO</button><button data-target="CTO">CTO</button><button data-target="CFO">CFO</button></div>
+<button class="cue" data-cue="proof">根拠が薄い発言を追及<small>事実・仮説・未確認を分ける</small></button><button class="cue" data-cue="challenge">根拠をもって反論<small>意見の一致を急がせない</small></button><button class="cue" data-cue="pivot">別の戦略を提案<small>弱点があるなら修正案も出す</small></button>
+<input id="customCue" maxlength="400" placeholder="経営陣への指示を入力…"><button class="subtle" id="customCueBtn" style="width:100%">指示を送る</button><div class="observer" id="observerNote" style="margin-top:11px"><strong>次の指示</strong>まだありません</div></div>
+<div class="surface panel"><div class="kicker">CHAIR + JUDGE</div><h2 class="heading" style="margin-top:8px">司会AIと審査AI</h2><div class="qualityInfo"><b>司会AI：</b>各ラウンドでルール逸脱と対立点を点検し、修正・追加調査を指示。<br><b>独立審査AI：</b>需要・競合・技術・採算・出典・条件を評価。不足があれば続行。</div><div class="activeStatus" id="chairStatus"><b>司会の指摘</b><div id="chairStatusText">会議開始後に表示されます。</div></div><p>研究規律は編集できない基本ルールとして毎回入力します。判定の正確性を保証するものではありません。</p></div>
+<div class="surface panel"><div class="kicker">RESEARCH CONTROL</div><h2 class="heading">エビデンスと規律</h2>
+<div class="researchStats"><div><b id="sourceCount">0</b><small>出典URL候補</small></div><div><b id="usedCredits">—</b><small>AI利用状況</small></div></div>
+<div class="ledgerBox"><b>調査進捗（Magentic-One式の進捗台帳を参考）</b><div id="progressLedger"></div></div>
+<div class="mutedSmall">出典URLは検索AIの回答から抽出した参照候補です。二次検索の結果も原文照合ではありません。掲載内容の真正性は個別確認が必要です。</div>
+<div id="sourcePanel" class="sourcePanel"></div>
+<div class="discipline" style="margin-top:12px"><span>守るべき追加条件</span><div id="ruleSummary">—</div></div>
+<div class="settingsRow safetyBar"><label for="moreBudgetSelect">再開時の追加AI枠</label><select id="moreBudgetSelect"><option value="24">＋24回</option><option value="36" selected>＋36回</option><option value="64">＋64回</option></select></div>
+<div class="mutedSmall" id="persistenceStatus"></div></div>
+<div class="surface panel"><div class="kicker">INDEPENDENT REVIEW</div><h2 class="heading">合格ライン</h2><p id="reviewOverview">独立審査AIの判定前です。</p><div id="reviewChecklist" class="reviewChecklist"></div></div>
+</aside></div></section>
+<section class="history" id="historySection"><div class="kicker">PAST MEETINGS</div><h2>これまでの経営会議</h2><div class="historygrid" id="historyGrid"><div class="empty">まだ会議はありません</div></div></section>
+</main><footer>ARENA BOARDROOM LIVE 13.0 · RESEARCH BEFORE CONFIDENCE · 検証できない事実は未確認のまま残します</footer></div>
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">使い方</h2><div id="modalBody"></div><div class="end"><button class="primary" id="modalClose">閉じる</button></div></div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), $$=q=>Array.from(document.querySelectorAll(q));
+const STORE='arena-boardroom-live-v13';
+const LEGACY_STORE='arena-boardroom-v12';
+// No number-of-rounds completion rule: stop for evidence, blocked dependencies or the user's cost cap.
+const IDS=['CEO','COO','CTO','CFO'];
+const KNOWLEDGE=[{"title":"Sam Altman Startup Playbook","author":"Sam Altman / Y Combinator","role":"CEO","principle":"持続する顧客価値、明確な使命、長期的な競争優位、集中した実行を検証する。","url":"https://www.ycombinator.com/blog/startup-playbook"},{"title":"Customer Development Is Not a Focus Group","author":"Steve Blank","role":"COO","principle":"顧客への聞き取りは賛否の投票ではない。実行動・行動変容・取引を観察し仮説を反証する。","url":"https://steveblank.com/2009/11/30/customer-development-is-not-a-focus-group/"},{"title":"Lean Startup Methodology","author":"Eric Ries / The Lean Startup","role":"CTO","principle":"作る→測る→学ぶの仮説検証を最短で回す。機能数ではなく検証された学習を進捗とする。","url":"https://theleanstartup.com/principles"},{"title":"YC Essential Startup Advice","author":"Y Combinator","role":"ALL","principle":"ローンチ→顧客との対話→改善を回す。小さく深く愛される顧客を見つけ、PMF前に拡大しない。","url":"https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice"},{"title":"How to Pick a Startup Idea","author":"YC / Jon Xu","role":"CEO","principle":"顧客の仕事と制約を掘り下げる。机上のアイデア採点より、顧客理解の深さから事業案を再定義する。","url":"https://www.ycombinator.com/library/Ri-how-to-pick-a-startup-idea"},{"title":"Do Things that Don’t Scale","author":"Paul Graham","role":"COO","principle":"最初の顧客を創業者が直接獲得し、手動で期待を超える体験を提供する。初期に自動化を目的化しない。","url":"https://paulgraham.com/ds.html"},{"title":"How to Get and Test Ideas","author":"Michael Seibel / YC","role":"CEO","principle":"誰が強く困っているかを絞り、関心のない多数ではなく熱量の高い初期顧客の行動で仮説を検証。","url":"https://www.ycombinator.com/library/7x-how-to-get-and-test-ideas"},{"title":"How to Get Your First 10 Customers","author":"Y Combinator","role":"COO","principle":"最初の顧客獲得経路を具体化し、誰に・どの場で・いつ話すかを実行計画に落とす。","url":"https://www.ycombinator.com/library/SF-how-to-get-your-first-10-customers"},{"title":"How to Talk to Users","author":"Eric Migicovsky / YC","role":"COO","principle":"誘導質問ではなく最近の実際の行動・支払い・代替手段を聞き、仮説への賛同を需要と混同しない。","url":"https://www.ycombinator.com/blog/startup-school-week-1-recap-kevin-hale-and-eric-migicovsky/"},{"title":"Finding Product-Market Fit","author":"Y Combinator","role":"CEO","principle":"好意的な感想より反復利用、強い課題、継続する顧客行動を評価。PMF未確認で拡大計画を先行させない。","url":"https://www.ycombinator.com/library/7V-how-to-find-product-market-fit"},{"title":"Startup Pricing 101","author":"Y Combinator","role":"CFO","principle":"価格は思い込みで確定せず、支払う人・代替のコスト・提供価値から仮説を置き、有料実験で確かめる。","url":"https://www.ycombinator.com/library/6h-startup-pricing-101"},{"title":"Pitching Early-Stage Startups","author":"Stripe Atlas × YC","role":"CFO","principle":"売上とGMVを区別し、ユニットエコノミクスと実績を事実に基づいて示す。裏付けのない数字を使わない。","url":"https://stripe.com/guides/atlas/pitching"},{"title":"Writing a Business Plan","author":"Sequoia Capital","role":"CEO","principle":"一文で会社の目的を説明し、課題、解決策、Why now、市場、競合、ビジネスモデルを一続きに説明する。","url":"https://sequoiacap.com/article/writing-a-business-plan"},{"title":"Business Model Canvas","author":"Alexander Osterwalder / Strategyzer","role":"CFO","principle":"顧客セグメント、価値、チャネル、収益、主要コストを一枚の整合したモデルで検査する。","url":"https://www.strategyzer.com/library/the-business-model-canvas"},{"title":"Value Proposition Canvas","author":"Strategyzer","role":"CEO","principle":"顧客の実際の仕事・痛み・利得と、提案サービスの提供価値が対応しているか確認する。","url":"https://www.strategyzer.com/library/the-value-proposition-canvas"},{"title":"Growth Metrics","author":"a16z Growth","role":"CFO","principle":"業態に合う成長率、継続率、マージン、効率指標を区別し、実測値と予測値を混同しない。","url":"https://a16z.com/growth/guide-growth-metrics/"},{"title":"Retention Is All You Need","author":"a16z","role":"CFO","principle":"初月の登録数より継続使用・継続売上を重視し、コホートで持続可能性を見る。","url":"https://a16z.com/ai-retention-benchmarks/"},{"title":"AI-Native Company","author":"YC / Diana Hu","role":"CTO","principle":"既存AIを付けるだけでなく、業務の設計そのものがAI前提でどう変わるかを明確にする。","url":"https://www.ycombinator.com/library/OX-how-to-build-a-company-with-ai-from-the-ground-up"},{"title":"AI-Native Services P&L","author":"YC / Charlie Warren","role":"CTO","principle":"AIシステムの性能・ばらつき・人手による例外処理コストを、提供原価や品質保証と合わせて評価する。","url":"https://www.ycombinator.com/library/Rk-how-to-build-an-ai-native-services-company/"},{"title":"Magentic-One Progress Ledger","author":"Microsoft Research","role":"CTO","principle":"計画、実行担当、進捗、停滞理由を台帳に残し、ループが無意味なら計画を変える。","url":"https://github.com/microsoft/autogen/blob/main/python/packages/autogen-ext/src/autogen_ext/teams/magentic_one.py"},{"title":"経済センサス 活動調査","author":"経済産業省","role":"ALL","principle":"日本の企業・事業所の母数など市場規模の推計に使える公的データ。調査時点と対象定義を明示。","url":"https://www.meti.go.jp/statistics/tyo/census/"},{"title":"中小企業の企業数・事業者数","author":"中小企業庁","role":"ALL","principle":"国内の業種・企業数の前提を確認するときに使う。古い統計を現在値として断定しない。","url":"https://www.chusho.meti.go.jp/koukai/chousa/chu_kigyocnt/index.html"}];
+const ASSIGNED={CEO:['会社の勝ち筋','対象顧客・競合','新規性・差別化','やらないことの決定'],COO:['直接ヒアリング','初期営業','30日MVP・運営','日本の現場で試す方法'],CTO:['実装の制約','信頼性・セキュリティ','同じ誤りの増幅を防ぐ','評価テストとモデルコスト'],CFO:['料金と実支払い','AI原価・粗利','キャッシュ・継続率','撤退する損益条件']};
+function roleKnowledge(r){return KNOWLEDGE.filter(x=>x.role===r||x.role==='ALL').map(x=>'・'+x.title+' / '+x.author+'：'+x.principle+'（'+x.url+'）').join('\n')}
+
+// Research systems modeled after public patterns in GPT Researcher, Magentic-One, DeerFlow and TheBoardroom.
+// No third-party repository code has been copied or installed in this browser demo.
+const STRATEGIES={
+ import:{label:'海外先行事例 → 日本転用',guide:'海外で機能している事業やAIの機構を具体例で示したうえで、日本市場の顧客・代替手段・規制・価格・流通・文化差を独立に検証。海外で成功=日本で成功とみなさない。'},
+ japan:{label:'日本の課題から事業探索',guide:'日本の消費行動、困りごと、既存支出、国内競合を先に確認し、その後海外の既存ソリューションを参照する。課題の実在と支払う相手を明確に。'},
+ verify:{label:'既存事業の事業性審査',guide:'対象事業の実需、代替サービス、差別化、実行計画、ユニットエコノミクスを検証。海外事例を比較するが、日本の支払意思は別途検証する。'}
+};
+function starterResearch(strategy){
+ if(strategy==='import')return [
+  {kind:'overseas',focus:'【海外先行】海外で実際に稼働する先行例（公式のサービス・公開料金・利用実績・導入先）を探し、公開根拠と未確認情報を分離。国内向けに応用できる機構を特定'},
+  {kind:'japan',focus:'【日本需要】日本の顧客が抱える同じ課題と既存支出、消費行動、SNSやユーザーレビューでの困りごと、日本独自の不利な条件を調査'},
+  {kind:'competition',focus:'【国内競合】日本の直接・間接競合、代替手段、現行料金、提供機能、制度・規制の障壁と参入余地を公式ページ中心に調査'}
+ ];
+ if(strategy==='japan')return [
+  {kind:'japan',focus:'【日本需要】顧客像、困りごとが生じる場面、既存の支出や時間的損失、公開の顧客の声を確認'},
+  {kind:'competition',focus:'【国内競合】国内の既存サービス、代替方法、料金・機能・運用条件を実際の公式情報から比較'},
+  {kind:'overseas',focus:'【海外先行】日本の未解決課題に使える海外の先行モデルと独自技術を、実在する公開例から探索'}
+ ];
+ return [
+  {kind:'japan',focus:'【顧客・市場】日本で誰が困り、何に既にお金を払っているか、一次情報と顧客の声を調査'},
+  {kind:'competition',focus:'【競合】国内競合と海外先行例の提供機能・料金・導入条件を調査。普通のAIとの違いも確認'},
+  {kind:'economics',focus:'【採算】実在する価格・API原価・導入コスト・解約リスクと、日本での小規模有料検証方法を調査'}
+ ];
+}
+
+const ROLES={
+ CEO:{title:'最高経営責任者',short:'市場・勝ち筋',style:'ceo',mission:'投資家兼創業者の視点。JTBD、明確なICP、Why now、代替手段、ポジショニング、参入順序、参入障壁、PMFの初期証拠を問う。根拠のない大市場や「競合なし」を認めない。最優先は誰が今困り何に払っているか。'},
+ COO:{title:'最高執行責任者',short:'営業・実行',style:'coo',mission:'創業現場の実行責任者。最初の10人に会う経路、会話の質問、誰がいくら払うのか、30日MVP、法規・許認可・運用リスク、先払いの実現性を検証。賛同やアンケート「使いたい」を支払実績と区別する。'},
+ CTO:{title:'最高技術責任者',short:'技術・模倣耐性',style:'cto',mission:'技術責任者としてAPIで実装可能か、データ取得・出典照合・セキュリティ・モデル精度・コスト・障害・性能劣化を具体的に評価。マルチエージェントでも独立証拠がなければ品質保証しない。技術的Moatを捏造しない。'},
+ CFO:{title:'最高財務責任者',short:'単価・利益',style:'cfo',mission:'数字の監査責任者。価格×支払者、推定原価（API・人件費・運用）・粗利・CAC・回収期間・継続率・資金繰りを計算。仮定と実測を明示。都合のいいTAM×シェア計算、GMVと売上の混同、架空の利益率を許さない。'}
+};
+const EXAMPLES={business:'日本でAI経営チームを提供するWebサービスを立ち上げたい。競合と顧客の支払意思を調査し、普通のAIとの差別化と勝ち筋を判断して。',pricing:'日本の小規模事業者に月額3,980円のAIサービスを販売したい。競合価格、収益性と解約リスクを調査し、利益が残るプランを考えて。',go:'今から30日と10万円を使ってこのAIサービスの有料顧客を獲得できるか、反証も含めて判断して。'};
+const CONSTITUTION=[
+ '1. 議題と創業者の必須条件を優先。勝手に目的・対象顧客・市場を変えない。',
+ '2. 市場・競合・価格・法規は可能な限り外部検索。日本向けなら日本の一次情報も調べる。',
+ '3. 「確認した事実」「調査に基づく推論」「未確認の仮説」を必ず区別。数字・出典・競合を捏造しない。',
+ '4. 他役員の具体的主張へ反論し、間違いは撤回・修正する。同意だけの連投は禁止。',
+ '5. ビジネスの顧客需要・既存代替手段・競争優位・収益性・実行可能性を調べる。',
+ '6. 司会は論点を整理し、担当役員に再検証・再設計を命令。独立審査は甘く判定しない。',
+ '7. 発言数だけでは終了しない。未解決なら続行し、同じ検討を繰り返す場合は不足資料を指定して中断する。',
+ '8. URLは出典候補にすぎない。二次検索チェックの結果も原文確認とは明確に区別する。',
+ '9. ユーザーの禁止条件に違反した提案は採用せず、審査の違反記録に残す。',
+ '10. 著名人やYCの公開知見は判断方法の参考。本人・団体になりすます、出典が保証したかのように書く、URLを新しい市場事実と混同するのは禁止。',
+ '11. 主張は【確認済みの一次情報／二次情報／推論／未検証の仮説】に区別。金額は式と仮定を明記。',
+ '12. 役員間の対立から、実際に判断を変えた点・反証で撤回した点を記録する。対立演技や無意味な発言の水増しは禁止。'
+].join('\n');
+const DEMO=[
+ ['CEO','日本で売るなら、一人起業家が継続してお金を払う経営課題を特定しないといけません。「AIが4人」だけでは既存AIとの違いが弱い。まず何を決められず困っている人か、具体例から定義します。'],
+ ['COO','CEOのターゲット案は良い仮説ですが、10人に営業できる場所が曖昧です。起業家コミュニティで実際の意思決定を持ち込んでもらい、通常のAIとの比較を実施すべきです。'],
+ ['CTO','AI同士が話すだけでは同じ誤りを増幅します。根拠がない発言を検出し、検索結果を引用して再審査する設計が必要です。'],
+ ['CFO','CEOの対象顧客はまだ支払意思が不明です。月額の前に有料の単発診断をテストし、1件の会議あたりのAI使用原価を記録しましょう。'],
+ ['CEO','COOの「顧客候補に触れる」計画を採用します。ただし、試す人が無料で便利と言うだけでは市場証明になりません。既存支出と有料申込の意思を聞くことを必須にします。'],
+ ['COO','CFOの単発課金案は原価リスクを減らせます。一方で継続利用の可能性も見たいので、2回目以降に持ち込む課題があるかも質問します。'],
+ ['CTO','CEOの「有料申込」だけでは、このAIの判断精度はわかりません。同一課題で単体AIと比較し、重大なリスク発見数・必要修正回数を計測します。'],
+ ['CFO','CTOの比較実験を採用します。しかしモデルを高額にすれば利益が減ります。モデル別の平均費用と失敗再試行コストを同じテストで測ってください。'],
+ ['CEO','まだ競合と市場価格の独立した検証が不足しています。新規性の主張を控え、競合が既に提供する価値と未対応の課題を一覧化しましょう。'],
+ ['COO','CEOの指摘を受け、競合比較のために「月額価格」「Web検索の有無」「議論の自動修正」「議事録保持」を同じ条件で観察します。未確認欄は空欄のまま残します。'],
+ ['CTO','競合と似ているなら「議論を長くする」だけでは優位になりません。顧客制約を守ったかどうかをログから検査する仕組みを追加する必要があります。'],
+ ['CFO','競合比較だけでは利益が見えません。ユーザーが毎月使う回数が増えても採算が崩れない価格設定にする必要があります。'],
+ ['CEO','CTOの規律チェックを受け入れます。ただし価値はチェック機能ではなく「意思決定が改善した」結果です。反証を受けて方針が変わった記録を示します。'],
+ ['COO','ここで検証計画を更新します。5人に比較テストを実施し、その場で課金を打診。実際に払った人数と、次に必要とされた使い方を記録します。'],
+ ['CTO','画面の見た目ではなく、AIが前回の合意と必須条件を記憶しているか試します。途中で意図的に矛盾する情報を渡し、審査AIが気づくか測ります。'],
+ ['CFO','有料申込がない状態で月額売上を計画に書くのは危険です。仮置き価格と原価推定に「未検証」を明示し、損益分岐点は実測後に更新します。'],
+ ['CEO','残る重要な疑問は「独立した経営会議が単体AIより役立つことを実証できるか」です。これを満たさなければ本格事業化は判断できません。'],
+ ['COO','30日以内の次の一手は、比較試験、前払いの打診、原価測定です。失敗しても原因がわかるようテスト条件を固定します。'],
+ ['CTO','複数回の検討でも外部出典はサンプルなので、競合事実は確認済みとして扱いません。本番ではWeb検索と原文確認を行う必要があります。'],
+ ['CFO','有料顧客の実測がないため、今は会社としてGOではありません。費用上限を決めた小規模な検証だけGO、が妥当だと思います。']
+];
+const DEMO_CHAIR=[
+ ['CEO','既存代替手段との差分を定義する','共通の弱点は「誰が払うのか」が曖昧なことです。CEOは顧客の既存支出と比較して優位性を再定義してください。'],
+ ['COO','単体AIとの比較実験を条件まで具体化する','CTOの反論で、継続率以前に回答品質を比較する必要が出ました。COOは検証指標を決めてください。'],
+ ['CEO','日本の競合と価格の根拠を調べる','新規性と価格は推測のままです。CEOは競合比較を、CFOは原価を再評価してください。'],
+ ['CTO','決定事項の保持・ルール逸脱検知の方法を検証する','役員間の合意だけでは普通のAIとの差が小さい。CTOは可視化できる品質評価軸を示してください。'],
+ ['CFO','追加データなしでの収益確定を避け、検証条件を明記する','発言を増やすことでは実需は確定しません。支払意思の検証と原価計測を次の実験として整理してください。']
+];
+let history=[];try{history=JSON.parse(localStorage.getItem(STORE)||localStorage.getItem(LEGACY_STORE)||'[]');if(!Array.isArray(history))history=[]}catch{history=[]}
+history=history.filter(x=>x&&Array.isArray(x.messages)).map(x=>({...x,status:x.status==='running'?'paused':x.status}));
+let s=null,busy=false,pauseRequested=false,reportRequested=false,activeRun=0,target='ALL',pendingCues=[],typedReason='';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bot(role){let d=document.createElement('div');d.className='bot '+ROLES[role].style;d.innerHTML='<span class="antenna"></span><span class="eyes"></span><span class="mouth"></span><span class="ear1"></span><span class="ear2"></span>';return d}
+function roleCard(role){let d=document.createElement('div');d.className='execCard';d.dataset.role=role;d.append(bot(role));let b=document.createElement('strong');b.textContent=role;let p=document.createElement('small');p.textContent=ROLES[role].short;d.append(b,p);return d}
+IDS.forEach(r=>{$('previewRoles').append(roleCard(r));$('meetingRoles').append(roleCard(r))});
+function setActiveRole(role=''){ $$('#meetingRoles .execCard').forEach(el=>{el.classList.toggle('active',el.dataset.role===role);el.classList.toggle('needFix',s?.nextTarget===el.dataset.role)}) }
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').replaceChildren();const p=document.createElement('p');p.textContent=body;$('modalBody').append(p);$('overlay').classList.remove('hidden')}
+function supported(){return ['https:','http:'].includes(location.protocol)&&typeof window.puter?.ai?.chat==='function'&&typeof window.puter?.auth?.signIn==='function'}
+function checkConnection(){const ok=supported();$('sdkDot').classList.toggle('ok',ok);$('sdkStatus').textContent=ok?'SDK読込済（①の接続テストは未完了）':location.protocol==='file:'?'このファイルでは実AI認証できません。Mac用起動ファイルでlocalhostを開くか、HTTPSで公開してください。':'Puter SDKが未接続。ネット接続と再読み込みを確認';}
+function safeSave(){if(!s)return;s.updated=Date.now();const idx=history.findIndex(x=>x.id===s.id);if(idx>=0)history[idx]=s;else history.unshift(s);history=history.slice(0,25);try{localStorage.setItem(STORE,JSON.stringify(history))}catch(e){$('persistenceStatus').textContent='保存容量を超えたため、この会議の全履歴は保存できません';}renderHistory()}
+function fresh(mode){let topic=$('topicInput').value.trim();if(topic.length<8){showModal('議題を入力してください','少なくとも8文字でビジネス課題を入力してね。');return null}
+ return {id:(globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random()),topic,rules:$('rulesInput').value.trim(),strategy:$('strategySelect').value||'import',openGaps:[],mode,status:'paused',mapping:{},webModel:null,messages:[],chairs:[],reviews:[],researches:[],sources:[],evidence:[],violations:[],interventions:[],summary:'',nextTarget:null,nextRequest:'',nextResearch:'',lastGapSignature:'',stall:0,apiCalls:0,apiBudget:Number($('budgetSelect').value||48),finalReport:'',started:Date.now(),updated:Date.now()};}
+function currentRound(){return s?Math.floor(s.messages.length/4)+1:1}
+function completedRounds(){return s?Math.floor(s.messages.length/4):0}
+function lastReview(){return s?.reviews?.at(-1)||null}
+function showArena(){if(!s)return;$('startView').classList.add('hidden');$('arenaView').classList.remove('hidden');$('arenaTopic').textContent=s.topic;$('arenaMeta').textContent=(s.mode==='demo'?'操作デモ・実検索なし':'実AI + 検索')+' · ラウンド上限なし · '+completedRounds()+'ラウンド完了';renderHistory();renderTimeline();renderReview();renderResearch();renderState();window.scrollTo({top:0,behavior:'smooth'})}
+function renderState(){if(!s)return;let done=s.status==='done',held=s.status==='blocked';$('liveStatus').textContent=(s.mode==='demo'?'DEMO':'LIVE')+' · '+(busy?'分析進行中':done?'審査完了':held?'検証待ち':'一時停止');$('liveDot').classList.toggle('ok',busy);$('stageStatus').textContent=s.messages.length+'発言 / '+completedRounds()+'ラウンド · '+s.apiCalls+'/'+s.apiBudget+' AI呼出';$('arenaMeta').textContent=(s.mode==='demo'?'操作デモ・実検索なし':'実AI + 検索')+' · 発言上限なし · '+completedRounds()+'ラウンド完了';$('footerInfo').textContent=busy?'現在の処理が完了したら停止できます。AI利用料がかかる場合があります。':(s.stopReason||'未解決項目があれば続行します。');$('pauseBtn').disabled=!busy||pauseRequested;$('pauseBtn').textContent=pauseRequested?'停止を予約済み':'⏸ 一時停止';$('resumeBtn').classList.toggle('hidden',busy||done);$('resumeBtn').textContent=held?'▶ 追加の根拠で調査再開':'▶ 続きから自動調査';$('finishBtn').disabled=busy;$('finishBtn').textContent='ここまでの評価を見る';$('outcome').classList.toggle('hidden',!s.finalReport);$('outcomeContent').textContent=s.finalReport||'';$('extendBtn').textContent='＋ 調査を続ける';$('extendBtn').disabled=busy;$('rejudgeBtn').disabled=busy;$('chairStatusText').textContent=s.nextRequest?(s.nextTarget?s.nextTarget+'：':'')+s.nextRequest:'議論が進むと、司会AIが次の修正を指定します。';$('usedCredits').textContent=(s.mode==='demo'?'デモ・課金なし':'AI呼出')+' '+s.apiCalls+' / 安全停止 '+s.apiBudget+'回';$('sourceCount').textContent=String(s.sources.length)+'候補 / 二次検索一致 '+((s.evidence||[]).filter(x=>x.verdict==='SECOND_SEARCH_SUPPORT').length);$('ruleSummary').textContent=s.rules||'追加条件なし（9つの研究規律は常に適用）';renderLedger();if(!busy)setActiveRole();}
+function moveBottom(){const box=$('timeline');box.scrollTop=box.scrollHeight}
+function addBubble(m,i,active=false){const wrap=document.createElement('div');wrap.className='speech '+ROLES[m.who].style;const av=document.createElement('div');av.className='avatarTiny';av.textContent=m.who;const bubble=document.createElement('div');bubble.className='bubble';const heading=document.createElement('div');heading.className='speaker';const name=document.createElement('span');name.textContent=m.who+' · '+ROLES[m.who].short;const time=document.createElement('span');time.className='time';time.textContent='R'+(Math.floor(i/4)+1)+' · 発言 '+(i+1);heading.append(name,time);const body=document.createElement('div');body.className='body';body.textContent=m.body||'';const foot=document.createElement('div');foot.className='phase';foot.textContent=(i<4?'独立分析':'反証・修正')+' · '+(m.model||'');bubble.append(heading,body,foot);wrap.append(av,bubble);$('timeline').append(wrap);moveBottom();return {wrap,body,foot}}
+function addChairNode(c){const d=document.createElement('div');d.className='chair';const a=document.createElement('div');a.className='chairIcon';a.textContent='⚖';const b=document.createElement('div');const h=document.createElement('div');h.className='chairName';h.textContent='司会AI · R'+(c.after/4)+' のルール点検'+(c.target?' → '+c.target:'');const body=document.createElement('div');body.className='chairText';body.textContent=c.body||'';b.append(h,body);d.append(a,b);$('timeline').append(d);moveBottom();return body}
+function addReviewNode(r){const d=document.createElement('div');d.className='reviewNode';const tag=document.createElement('b');tag.textContent='独立審査AI · '+(r.decision==='READY'?'完了条件を検査':r.decision==='BLOCKED'?'証拠不足':'追加調査を指示');const p=document.createElement('div');p.textContent=r.summary||'検証を継続します。';d.append(tag,p);if(r.critical_gaps?.length){const x=document.createElement('small');x.textContent='未解決: '+r.critical_gaps.slice(0,3).join(' / ');d.append(x)}$('timeline').append(d);moveBottom()}
+function addResearchNode(r){const d=document.createElement('div');d.className='researchNode';const heading=document.createElement('b');heading.textContent=(s.mode==='demo'?'デモ資料（架空）':'Webリサーチ')+' · '+r.focus;const p=document.createElement('div');p.textContent=(r.text||'').slice(0,2400);d.append(heading,p);if(r.pageTexts?.length){const checkOriginal=document.createElement('small');checkOriginal.style.display='block';checkOriginal.style.marginTop='8px';checkOriginal.textContent='公開ページ取得：'+r.pageTexts.filter(p=>p.status==='FETCHED_NOT_VERIFIED').length+'件（取得だけでは主張の真偽は未確認）';d.append(checkOriginal)}if(r.audit){const check=document.createElement('small');check.style.display='block';check.style.marginTop='7px';check.style.color='#a25d12';check.textContent='二次検索（原文確認ではない）：'+(r.audit.summary||'未確認').slice(0,200)+' / 一致候補 '+(r.audit.claims||[]).filter(c=>c.verdict==='SECOND_SEARCH_SUPPORT').length+'件';d.append(check)}if(r.links?.length){const links=document.createElement('div');links.className='researchLinks';for(const url of r.links.slice(0,7)){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=shortURL(url);links.append(a)}d.append(links)}$('timeline').append(d);moveBottom();return d}
+function addNote(text){const d=document.createElement('div');d.className='intervention';d.textContent=text;$('timeline').append(d);moveBottom()}
+function renderTimeline(){const e=$('timeline');e.replaceChildren();if(!s.messages.length&&!s.researches.length){let d=document.createElement('div');d.className='introMessage';d.innerHTML='<b>事業の検証を開始します</b>調査結果 → 4役員の対立 → 司会の修正指示 → 独立審査を繰り返します。';e.append(d)}let researchIndex=0;for(let i=0;i<=s.messages.length;i++){while(researchIndex<s.researches.length&&(s.researches[researchIndex].before??0)<=i){addResearchNode(s.researches[researchIndex++])}if(i===s.messages.length)break;addBubble(s.messages[i],i);if((i+1)%4===0){let c=s.chairs.find(x=>x.after===i+1);if(c)addChairNode(c);let r=s.reviews.find(x=>x.after===i+1);if(r)addReviewNode(r)}}while(researchIndex<s.researches.length)addResearchNode(s.researches[researchIndex++]);moveBottom();}
+function shortURL(url){try{const u=new URL(url);return u.hostname+u.pathname.slice(0,40)}catch{return url.slice(0,50)}}
+function getLinks(txt){const matches=String(txt||'').match(/https?:\/\/[^\s<>()"'`，、。\]】]+/g)||[];let uniq=[];for(let v of matches){v=v.replace(/[.,;!?]+$/,'');try{let u=new URL(v);if(!['https:','http:'].includes(u.protocol))continue;if(u.hostname&&u.hostname.includes('.')){const x=u.href;if(!uniq.includes(x))uniq.push(x)}}catch{}}return uniq.slice(0,20)}
+function renderResearch(){if(!s)return;const el=$('sourcePanel');el.replaceChildren();const all=s.sources||[];if(!all.length){const p=document.createElement('p');p.className='mutedSmall';p.textContent=s.mode==='demo'?'デモは本物の情報源を使いません。':'まだ出典候補がありません。二次検索の一致も原文の裏付けを保証しません。';el.append(p);return}for(const url of all.slice(-16)){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='sourceItem';a.textContent=shortURL(url)+' · 確認候補';el.append(a)}}
+function renderReview(){const r=lastReview();$('reviewChecklist').replaceChildren();if(!r){$('reviewOverview').textContent='審査待ち：需要・競合・収益・実装・ルール遵守を判定します。';return}const statuses=[['顧客の実需','customer'],['競合との差別化','competition'],['実現可能性','feasibility'],['価格・収益性','economics'],['出典・裏付け','evidence'],['必須条件の遵守','constraints']];$('reviewOverview').textContent=r.summary||'';for(const [label,key]of statuses){let v=String(r.checks?.[key]||'UNKNOWN').toUpperCase();if(!['PASS','FAIL','UNKNOWN'].includes(v))v='UNKNOWN';const d=document.createElement('div');d.className='checkItem';const a=document.createElement('span');a.textContent=label;const b=document.createElement('b');b.className='checkStatus '+v;b.textContent=v==='PASS'?'確認済み':v==='FAIL'?'未達':'未確認';d.append(a,b);$('reviewChecklist').append(d)} }
+function renderLedger(){
+ if(!s)return;
+ const panel=$('progressLedger');if(!panel)return;
+ panel.replaceChildren();
+ const stages=starterResearch(s.strategy||'import');
+ for(const step of stages){
+  const r=(s.researches||[]).find(x=>x.kind===step.kind);
+  const line=document.createElement('div');line.className='ledgerLine';
+  const stage=document.createElement('strong');stage.textContent=({overseas:'海外事例',japan:'日本の需要',competition:'国内競合',economics:'採算・価格'}[step.kind]||step.kind);
+  const status=document.createElement('span');
+  status.textContent=!r?'未着手':r.status==='demo'?'デモ':r.status==='failed'?'失敗':r.status==='crosschecked'?'二次検索一致 '+(r.audit?.claims||[]).filter(c=>c.verdict==='SECOND_SEARCH_SUPPORT').length+'件'+((r.pageTexts||[]).some(p=>p.status==='FETCHED_NOT_VERIFIED')?'・原文取得':'・原文未取得'):r.links?.length?'候補 '+r.links.length+'件（未照合）':'根拠未確認';
+  line.append(stage,status);panel.append(line);
+ }
+ const open=document.createElement('p');open.className='ledgerGaps';
+ open.textContent='未解決：'+((s.openGaps||[]).slice(0,3).join(' / ')||'審査待ち');panel.append(open);const audit=document.createElement('p');audit.className='ledgerGaps';const ok=(s.evidence||[]).filter(x=>x.verdict==='SECOND_SEARCH_SUPPORT').length,op=(s.evidence||[]).filter(x=>x.verdict==='CONTRADICTED').length;audit.textContent='二次検索：一致候補 '+ok+'件 / 矛盾 '+op+'件。原文照合は未実装。';panel.append(audit);if((s.violations||[]).length){const v=document.createElement('p');v.className='ledgerGaps';v.textContent='ルール違反の指摘：'+s.violations.slice(-2).join(' / ');panel.append(v)}
+}
+function renderHistory(){const el=$('historyGrid');el.replaceChildren();if(!history.length){const d=document.createElement('div');d.className='empty';d.textContent='まだ会議はありません';el.append(d);return}for(const h of history.slice(0,12)){const b=document.createElement('button');b.className='historyCard';const strong=document.createElement('strong');strong.textContent=h.topic;const span=document.createElement('span');span.textContent=new Date(h.updated).toLocaleString('ja-JP')+' · '+h.messages.length+'発言 · '+(h.mode==='demo'?'デモ':'実AI')+' · '+(h.status==='done'?'審査済み': '再開可');b.append(strong,span);b.onclick=()=>{if(busy){showModal('会議が進行中です','一時停止してから会議履歴を開いてください。');return}activeRun++;s=h;s.chairs??=[];s.reviews??=[];s.researches??=[];s.sources??=[];s.interventions??=[];s.evidence??=[];s.violations??=[];s.strategy??='import';s.openGaps??=[];s.apiBudget??=48;s.apiCalls??=0;pendingCues=[];pauseRequested=false;reportRequested=false;showArena()};el.append(b)}}
+function cue(text){if(!s||s.status==='done')return;const x={at:s.messages.length,target,text,added:Date.now()};pendingCues.push(x);s.interventions.push(x);safeSave();$('observerNote').textContent='送信済み：'+(target==='ALL'?'全役員':target)+'へ「'+text+'」';addNote('創業者の追加指示 → '+(target==='ALL'?'全役員':target)+'：'+text)}
+function findCues(role){const out=[];pendingCues=pendingCues.filter(c=>{if(c.target===role){out.push(c.text);return false}if(c.target==='ALL'){out.push(c.text);c._used??=[];c._used.push(role);return c._used.length<4}return true});return out.join('\n')}
+function recentTranscript(){return s.messages.slice(-20).map((m,j)=>`${s.messages.length-Math.min(20,s.messages.length)+j+1}. ${m.who}: ${m.body}`).join('\n\n').slice(-15500)}
+function recentResearch(){return s.researches.slice(-3).map(r=>`調査テーマ:${r.focus}\n${r.text}`).join('\n\n').slice(-9000)}
+function systemContext(){return `【最優先の研究規律・変更不可】\n${CONSTITUTION}\n【検証モードと優先順位】${STRATEGIES[s.strategy||'import'].label}：${STRATEGIES[s.strategy||'import'].guide}\n【創業者の議題】${s.topic}\n【創業者の必須条件】${s.rules||'追加条件なし'}\n【確定記憶・前ラウンドまでの要約】${s.summary||'まだなし'}\n【進捗台帳・未解決】${(s.openGaps||[]).join(' / ')||'審査待ち'}\n【出典URL候補・原文未確認なので事実認定には独立確認が必要】${s.sources.slice(-12).join('\n')||'まだなし'}\n【二次検索の監査台帳（原文は未取得。LLMの検索評価であり一次検証ではない）】${(s.evidence||[]).slice(-9).map(x=>x.verdict+' / '+x.claim+' / '+x.url+' / '+(x.counter_url||'')).join('\n')||'なし'}\n【規律違反の指摘】${(s.violations||[]).slice(-5).join(' / ')||'まだなし'}\n【取得された公開ページ本文。FETCHED_NOT_VERIFIED は取得だけで主張の真偽未確認】\n${s.researches.slice(-4).flatMap(r=>(r.pageTexts||[]).map(p=>p.status+' '+p.url+'：'+(p.excerpt||p.reason||'').slice(0,1300))).join('\n')||'未取得'}\n【直近のWebリサーチ結果】${recentResearch()||'まだなし'}\n【研究手法の公式参考資料】\n${KNOWLEDGE.filter(x=>x.role==='ALL').map(x=>x.title+'：'+x.principle+' '+x.url).join('\n')}\n【実際の議事録】\n${recentTranscript()||'まだなし'}`}
+function rolePrompt(role,i,extra){const common=systemContext()+`\n【あなたの役職】${role} ${ROLES[role].title}：${ROLES[role].mission}\n【必ず使う判断の枠組み：公開知見の要約であり最新事業の裏付けではない】\n${roleKnowledge(role)}\n【毎ターンの役員固有チェック】\n${ASSIGNED[role].join('／')}`;if(i<4)return `あなたは${role}役員AI。初回は他役員の意見を知らない前提で独立分析する。公開情報と推測を区別し、顧客・失敗条件・その解消案を具体的に。200〜400字。あなたの役員発言だけを返す。\n【先行リサーチだけを参照】\n${common.replace(/【実際の議事録】[\s\S]*$/,'')}`;return `あなたは経営会議の${role}役員。${common}\n【司会からの再検証命令】${s.nextTarget===role?(s.nextRequest||'論点を具体化して'):'今回は一般反証を担当'}\n【創業者の追加指示】${extra||'なし'}\n【このターンで必ずやること】他の役員の具体的な主張と役職を1つ以上取り上げ、反論または条件付き修正する。相手の根拠が乏しければ、反証に必要な日本の一次情報を特定する。自分の以前の見解から更新した点も述べる。根拠がない事実を断定しない。次の意思決定と必要な証拠が前進する新しい提案を200〜420字で行う。前ターンの言い直しは禁止。あなた以外の役員を演じない。公開知見で得た審査方法と、今回の事業について確認した事実を混同しない。独立調査の証拠が不十分なら必ず未検証と書く。`}
+function chairPrompt(){return `あなたは厳格な司会AI。YCの顧客起点・検証優先の方針と、Magentic-Oneのタスク/進捗台帳の発想で、議論が停滞したら再計画する。議論の規律が破られていないか、論点が進歩しているか確認する。ユーザー条件違反があれば必ず指摘する。知識を新たに作り足してはならない。\n${systemContext()}\n【指示】直近ラウンドの対立を1つ選び、今後必要な調査と担当役員への修正を命じる。すでに失敗した検索と同じ問いの繰り返しを避ける。以下の形式で短く回答。\nSUMMARY: 具体的対立・前進・未解決の点を2〜4文\nTARGET: CEO または COO または CTO または CFO （1つ）\nREQUEST: 対象役員が次に修正すべき具体的行動\nRESEARCH: 次にWebで調べるべき1つの検証可能な問い\nMEMORY: これまでの決定と未解決論点を160字以内で整理。出典なしで事実認定しない。`;}
+function judgePrompt(){return `あなたは独立した経営会議の審査AI。YC/Paul Grahamの顧客検証、Sequoiaの課題・競合・Why now、Stripeのユニットエコノミクス等の公開フレームを採点観点として使う。これらの著名人を演じたり、著名人が案件を推薦したかのように書いてはいけない。議論が深いだけでは合格にしない。全ルールとビジネスとしての判断条件が満たされたかを厳格に検査する。役員全員が一致していても証拠が弱ければ未達にする。日本市場への転用では日本国内での実需と差別化を別途検証する。市場や競合はWeb検索結果があっても原文未確認の可能性を明記する。今回の議事録ではなく実地顧客検証が必要ならそれを指示する。\n${systemContext()}\n【現在の完了ラウンド】${completedRounds()}。発言数で完了を決めない。証拠で判断する。\n【出力】JSONオブジェクトだけ。Markdown禁止、説明文禁止。次の全フィールドを含めて：\n{"decision":"CONTINUE","summary":"議論の現在地2〜4文","checks":{"customer":"PASS|FAIL|UNKNOWN","competition":"PASS|FAIL|UNKNOWN","feasibility":"PASS|FAIL|UNKNOWN","economics":"PASS|FAIL|UNKNOWN","evidence":"PASS|FAIL|UNKNOWN","constraints":"PASS|FAIL|UNKNOWN"},"critical_gaps":["解決されていない重大問題"],"rule_violations":["役員の発言で発見した具体的な条件違反。なければ空配列"],"next_target":"CEO|COO|CTO|CFO","next_request":"その役員に命じる具体的修正","next_research":"公開情報で調査できる次の問い","final_recommendation":"創業者に渡す暫定戦略と次の実験"}\n【判定】CONTINUE=追加調査・議論で前進できる。READY=すべてのチェックがPASSで、重大な未解決問題がなく、実行/検証方針が具体的。BLOCKED=公開情報やAI議論だけでは進まず顧客ヒアリング・社内資料等の外部証拠が必要。常に厳しく、推測はUNKNOWN。URLの文字列だけでevidenceをPASSにしない。rule_violationsに創業者条件からの逸脱・禁止案の再提案・出典なし断定を記録する。現実の顧客支払証拠が必要ならBLOCKED。形式例の値をそのまま採用しない。`}
+function researchPrompt(focus){return `あなたは日本の市場調査・競合分析に特化したリサーチAI。必ずWeb検索ツールを使い、実在する企業・価格・顧客の声を現在公開の情報で調べる。\n${CONSTITUTION}\n【検証モードと優先順位】${STRATEGIES[s.strategy||'import'].label}：${STRATEGIES[s.strategy||'import'].guide}\n【創業者の議題】${s.topic}\n【守る条件】${s.rules||'追加条件なし'}\n【今回の調査の問い】${focus}\n【探索モード】${STRATEGIES[s.strategy||'import'].label}：${STRATEGIES[s.strategy||'import'].guide}\n【調査手順】日本の一次情報(公式・統計・料金ページ)を優先。必要に応じて海外の先行事例と国内競合を比較。発表日と実際の事象の日付を区別。古い情報に注意。重要な主張は正確なhttps://のURLを付ける。見つからなければ「根拠なし/未確認」と書く。海外の広告宣伝・資金調達・ランキングだけで売上や日本需要が証明されたとみなさない。公式料金ページ、統計の調査票、決算資料など根拠種別を明示。別ソースで矛盾を調べる。\n【出力】600〜1000字。セクションは［確認できた情報］［対立・反証］［不足している証拠］［次に調べるべきこと］。Web検索結果を確認できない場合、検索できたふりをしてはならない。`}
+async function chooseModels(){const fallback={CEO:'openai/gpt-6-luna',COO:'openai/gpt-6-luna',CTO:'openai/gpt-6-luna',CFO:'openai/gpt-6-luna',chair:'openai/gpt-6-luna',judge:'openai/gpt-6-luna',web:'openai/gpt-6-luna'};
+ try{const m=await Promise.race([window.puter.ai.listModels(),new Promise((_,rej)=>setTimeout(()=>rej(Error('model list timeout')),8000))]);const arr=Array.isArray(m)?m:[];const pick=(ids)=>{for(const key of ids){let x=arr.find(x=>String(x.id||x.puterId||'')===key||String(x.id||'').endsWith('/'+key));if(x)return x.puterId||x.id}return null};const web=pick(['openai/gpt-6-luna','gpt-6-luna','openai/gpt-5.2-chat','gpt-5.2-chat'])||fallback.web;return {CEO:pick(['openai/gpt-6-luna','gpt-6-luna','openai/gpt-5.2-chat'])||fallback.CEO,COO:pick(['openai/gpt-6-luna','gpt-6-luna','openai/gpt-5.2-chat'])||fallback.COO,CTO:pick(['openai/gpt-6-luna','gpt-6-luna','openai/gpt-5.2-chat'])||fallback.CTO,CFO:pick(['openai/gpt-6-luna','gpt-6-luna','openai/gpt-5.2-chat'])||fallback.CFO,chair:pick(['openai/gpt-6-luna','gpt-6-luna','openai/gpt-5.2-chat'])||fallback.chair,judge:pick(['openai/gpt-6-luna','gpt-6-luna','openai/gpt-5.2-chat'])||fallback.judge,web};}catch{return fallback}}
+class BudgetLimit extends Error{constructor(){super('AI利用回数の安全上限に達しました。上限を追加して再開できます。');this.name='BudgetLimit'}}
+function takeBudget(){if(s.apiCalls>=s.apiBudget)throw new BudgetLimit();s.apiCalls++;safeSave();renderState()}
+function contentFromResponse(r){let v=r?.message?.content??r?.text??r?.content??r;if(typeof v==='string')return v;if(Array.isArray(v))return v.map(x=>x.text||x.content||'').filter(x=>typeof x==='string').join('');if(typeof v==='object')return JSON.stringify(v);return String(v??'')}
+async function realChat(prompt,model,{stream=true,web=false,onText=()=>{},max_tokens=1100}={}){takeBudget();const opts={model,max_tokens,normalize:true};if(web)opts.tools=[{type:'web_search'}];if(!stream){const res=await window.puter.ai.chat(prompt,opts);const text=contentFromResponse(res).trim();if(!text)throw Error('AIから空の結果が届きました');onText(text);return text}opts.stream=true;const response=await window.puter.ai.chat(prompt,opts);let output='';if(response&&typeof response[Symbol.asyncIterator]==='function'){for await(const ch of response){if(ch?.type==='error')throw Error(ch.message||'AIの生成に失敗');if(ch?.type==='text'||typeof ch?.text==='string'){output+=ch.text||'';onText(output)}}}else{output=contentFromResponse(response);onText(output)}if(!output.trim())throw Error('AIの発言が空でした');return output.trim()}
+async function demoText(text,onText){const str=String(text||'');for(let i=0;i<str.length;i+=32){await new Promise(r=>setTimeout(r,8));onText(str.slice(0,i+32))}return str}
+async function maybeAI(prompt,model,onText,demoTextValue,opts={}){if(s.mode==='demo'){takeBudget();return demoText(demoTextValue||'',onText)}return realChat(prompt,model,{...opts,onText})}
+function parseChair(text){const get=(k)=>text.match(new RegExp('(?:^|\\n)'+k+'\\s*[:：]\\s*([^\\n]+)','i'))?.[1]?.trim()||'';let t=get('TARGET').toUpperCase();return {target:IDS.includes(t)?t:'CEO',request:get('REQUEST')||'前の発言を修正し、必要な根拠を示す',research:get('RESEARCH')||'日本の競合と現在の価格を調べる',memory:get('MEMORY').slice(0,500),body:text}}
+function parseJudge(raw){const template={decision:'CONTINUE',summary:'現段階では確認できない点があります。審査の出力形式が不完全なため、未達として追加確認します。',checks:{customer:'UNKNOWN',competition:'UNKNOWN',feasibility:'UNKNOWN',economics:'UNKNOWN',evidence:'UNKNOWN',constraints:'UNKNOWN'},critical_gaps:['判断に必要な根拠の確認'],rule_violations:[],next_target:'CEO',next_request:'検証に必要な情報を具体的に整理する',next_research:'日本市場での支払意思と主要競合を調べる',final_recommendation:'暫定結論：実需と原価が確認できるまで本格事業化は未判定。'};try{const clean=String(raw).replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();const a=clean.indexOf('{'),b=clean.lastIndexOf('}');if(a<0||b<=a)throw Error('not JSON');const j=JSON.parse(clean.slice(a,b+1));const decision=['CONTINUE','READY','BLOCKED'].includes(j.decision)?j.decision:'CONTINUE';const checks={};for(const key of Object.keys(template.checks)){const v=String(j.checks?.[key]||'UNKNOWN').toUpperCase();checks[key]=['PASS','FAIL','UNKNOWN'].includes(v)?v:'UNKNOWN'}return {...template,...j,decision,checks,critical_gaps:Array.isArray(j.critical_gaps)?j.critical_gaps.slice(0,8).map(String):template.critical_gaps,rule_violations:Array.isArray(j.rule_violations)?j.rule_violations.slice(0,8).map(String):[],next_target:IDS.includes(j.next_target)?j.next_target:'CEO',raw};}catch{return {...template,summary:template.summary+' '+String(raw).slice(0,380),raw}}}
+function decideVerdict(review){if(review.decision==='BLOCKED')return 'BLOCKED';if(review.decision!=='READY')return 'CONTINUE';const allPass=Object.values(review.checks).every(v=>v==='PASS');const initialKinds=starterResearch(s.strategy||'import').map(x=>x.kind);const stageReady=initialKinds.every(k=>s.researches.some(r=>r.kind===k&&(s.mode==='demo'||(r.links||[]).length>0)));const kindsWithCrosscheck=initialKinds.every(k=>s.researches.some(r=>r.kind===k&&r.status==='crosschecked'&&(r.audit?.claims||[]).some(c=>c.verdict==='SECOND_SEARCH_SUPPORT')));const originalPages=initialKinds.every(k=>s.researches.some(r=>r.kind===k&&(r.pageTexts||[]).some(p=>p.status==='FETCHED_NOT_VERIFIED')));const enough=s.mode==='demo'||(s.sources.length>=3&&stageReady&&kindsWithCrosscheck&&originalPages);const noGaps=(review.critical_gaps||[]).length===0;const noViolations=(review.rule_violations||[]).length===0;return allPass&&enough&&noGaps&&noViolations?'READY':'CONTINUE'}
+function safeAudit(raw, candidates){
+ const fallback={summary:'二次検索の確認結果を構造化できませんでした。URLのみでは真偽を認定できません。',claims:[]};
+ try{const clean=String(raw).replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');const a=clean.indexOf('{'),b=clean.lastIndexOf('}');if(a<0||b<=a)throw Error('bad-json');const j=JSON.parse(clean.slice(a,b+1));const allowed=['SECOND_SEARCH_SUPPORT','CONTRADICTED','UNKNOWN'];const claims=Array.isArray(j.claims)?j.claims.slice(0,5).map(c=>({
+   claim:String(c.claim||'').slice(0,330),url:String(c.url||''),counter_url:String(c.counter_url||''),note:String(c.note||'').slice(0,350),verdict:allowed.includes(c.verdict)?c.verdict:'UNKNOWN'
+ })).filter(c=>c.claim&&candidates.includes(c.url)):[];
+ return {summary:String(j.summary||'').slice(0,450),claims};
+ }catch{return fallback}
+}
+function auditPrompt(researchRecord){return `あなたは先の検索AIとは独立した反証担当者。必ず新たにWeb検索を使用し、先の回答から主張を最大3点選んで反証し、実在性を調査する。
+【調査】${researchRecord.focus}
+【主張本文】${researchRecord.text.slice(0,4700)}
+【URL候補】${researchRecord.links.slice(0,12).join('\n')}
+【注意】URLが掲載されただけでは支持しない。リンク先の原文を閲覧できたと装わない。再検索で同じ主張を見つけたら SECOND_SEARCH_SUPPORT（原文保証ではなく二次検索の一致）。矛盾の証拠があれば CONTRADICTED、実在性不明なら UNKNOWN。元のURLをurlにし、別の独立URLがあればcounter_urlに入れる。創業者条件と矛盾する情報があればnoteに記載。
+JSONのみ：{"summary":"二次検索の概況","claims":[{"claim":"検査した主張","url":"元の候補URLと完全一致","verdict":"SECOND_SEARCH_SUPPORT|CONTRADICTED|UNKNOWN","counter_url":"別資料のURLまたは空","note":"判定理由と限界"}]}。支持を強制しない。`}
+function safePublicSource(u){try{const x=new URL(u);if(x.protocol!=='https:'||!x.hostname||x.username||x.password)return false;const h=x.hostname.toLowerCase();if(h==='localhost'||h.endsWith('.local')||h.endsWith('.internal')||h.endsWith('.test')||h.endsWith('.example')||h==='example.com'||h==='example.org'||h==='example.net'||h==='0.0.0.0'||h==='127.0.0.1'||h==='::1'||/^10\.|^192\.168\.|^169\.254\.|^172\.(1[6-9]|2[0-9]|3[01])\./.test(h))return false;return true}catch{return false}}
+async function fetchOriginalPages(r,token){r.pageTexts=[];if(s.mode!=='real'||typeof window.puter?.net?.fetch!=='function'){r.pageFetchStatus='機能未利用';return}
+ for(const url of r.links.filter(safePublicSource).slice(0,2)){
+  if(activeRun!==token||pauseRequested)break;
+  $('stageStatus').textContent='公開ページの原文取得：'+shortURL(url).slice(0,32);
+  const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),6000);
+  try{
+   const res=await window.puter.net.fetch(url,{method:'GET',signal:ctrl.signal});
+   if(!res?.ok)throw Error('HTTP '+(res?.status||'?'));
+   const typ=String(res.headers?.get?.('content-type')||'');
+   if(typ&&!/text\/html|text\/plain|application\/xhtml\+xml/.test(typ))throw Error('HTML/テキスト以外のため自動照合対象外');
+   const size=Number(res.headers?.get?.('content-length')||0);if(size>1800000)throw Error('大きいページのため対象外');
+   const html=String(await res.text()).slice(0,160000);
+   const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script,style,nav,footer,header,svg,noscript').forEach(n=>n.remove());
+   const plain=String(doc.body?.textContent||html).replace(/\s+/g,' ').trim().slice(0,6000);
+   if(plain.length<80)throw Error('本文が取得できませんでした');
+   r.pageTexts.push({url,status:'FETCHED_NOT_VERIFIED',title:String(doc.title||'').slice(0,120),excerpt:plain.slice(0,3200),at:Date.now()});
+  }catch(e){r.pageTexts.push({url,status:'UNAVAILABLE',reason:String(e.message||e).slice(0,150),at:Date.now()})}
+  finally{clearTimeout(timeout)}
+ }
+ r.pageFetchStatus=r.pageTexts.some(x=>x.status==='FETCHED_NOT_VERIFIED')?'原文を取得・主張照合は未完了':'原文未取得';safeSave();renderLedger();renderState();}
+
+async function auditResearch(r, token){
+ if(s.mode==='demo'||!r.links.length||activeRun!==token)return;
+ $('stageStatus').textContent='二次検索で主張を反証：'+r.focus.slice(0,26);
+ try{
+  const result=await maybeAI(auditPrompt(r),s.mapping.web||s.webModel,()=>{},'',{stream:false,web:true,max_tokens:1700});
+  if(activeRun!==token)return;
+  r.audit=safeAudit(result,r.links);
+  const claims=r.audit.claims;
+  r.status=claims.some(c=>c.verdict==='SECOND_SEARCH_SUPPORT')?'crosschecked':'unverified';
+  for(const c of claims){s.evidence.push({kind:r.kind,claim:c.claim,url:c.url,verdict:c.verdict,counter_url:c.counter_url,note:c.note,at:Date.now()})}
+ }catch(e){if(e instanceof BudgetLimit)throw e;r.audit={summary:'二次検索を実行できません：'+String(e.message||e).slice(0,220),claims:[]};r.status='unverified'}
+ safeSave();renderResearch();renderLedger();renderState();
+}
+async function research(focus,token,kind='followup'){if(activeRun!==token)return;const f=String(focus||'日本の顧客課題、国内競合と価格、代替手段').slice(0,500);$('stageStatus').textContent='Webリサーチ：'+f.slice(0,38);const r={kind,focus:f,before:s.messages.length,text:'',links:[],date:Date.now(),status:'running'};s.researches.push(r);const el=addResearchNode({...r,text:s.mode==='demo'?'公開情報の検索はせず、画面操作を再現します。':'Web検索で出典を収集中…'});const body=el.querySelector('div');let text='';if(s.mode==='demo'){text=await maybeAI('',null,v=>body.textContent=v,'【操作デモ】市場データ・競合・価格は架空の情報を使わず「未確認」として扱います。実AI版ではWeb検索を行い、回答内のURLを参照候補として表示します。');r.status='demo'}else{try{text=await maybeAI(researchPrompt(f),s.mapping.web||s.webModel,v=>body.textContent=v,'',{stream:false,web:true,max_tokens:2000});r.status='sourced'}catch(e){r.status='failed';r.error=String(e.message||e);r.text='Web検索を実行できませんでした。'+r.error+'。根拠を得ていないため、調査済みとして扱いません。';body.textContent=r.text;safeSave();renderResearch();throw e}}
+ if(activeRun!==token)return;r.text=text;r.links=s.mode==='demo'?[]:getLinks(text);for(const url of r.links){if(!s.sources.includes(url))s.sources.push(url)}if(s.mode!=='demo'&&!r.links.length){r.status='unverified';r.text+='\n\n注意：具体的な出典URLが抽出できません。これは未検証の参考情報として扱います。';body.textContent=r.text}if(s.mode==='real'&&r.links.length){await fetchOriginalPages(r,token);await auditResearch(r,token)}safeSave();renderTimeline();renderResearch();renderLedger();renderState()}
+async function speaker(who,token){const i=s.messages.length;const cueText=findCues(who);const model=s.mapping[who]||'gpt-5.4-nano';setActiveRole(who);$('stageStatus').textContent='R'+currentRound()+' · '+who+'が反証中';const view=addBubble({who,body:'',model:s.mode==='demo'?'デモ':model},i);let msg='';try{let demo=DEMO[i]||[who,`${who}：前の対立点について、結論を急がず、根拠と次の検証条件を示します。`];msg=await maybeAI(rolePrompt(who,i,cueText),model,v=>{view.body.textContent=v;moveBottom()},demo[1],{stream:true,max_tokens:1100})}catch(e){view.wrap.remove();throw e}if(activeRun!==token)return;view.body.textContent=msg;s.messages.push({who,body:msg,model:s.mode==='demo'?'固定デモ':model,date:Date.now()});safeSave();renderState()}
+async function chair(token){const after=s.messages.length;if(s.chairs.some(x=>x.after===after))return;$('stageStatus').textContent='司会AIが論点と規律を検査';setActiveRole();const d={after,target:null,request:'',body:''};let display=addChairNode(d);const example=DEMO_CHAIR[Math.min(Math.max(after/4-1,0),DEMO_CHAIR.length-1)];const demo=`SUMMARY: ${example[2]}\nTARGET: ${example[0]}\nREQUEST: ${example[1]}\nRESEARCH: 日本の既存サービスとユーザーの支払意思の裏付け\nMEMORY: 今は有料の実需が未確認。最初の顧客、収益、差別化の検証が必要。`;
+ const body=await maybeAI(chairPrompt(),s.mapping.chair||'gpt-5.4-nano',v=>{display.textContent=v;moveBottom()},demo,{max_tokens:1000});if(activeRun!==token)return;let c=parseChair(body);c.after=after;s.chairs.push(c);s.nextTarget=c.target;s.nextRequest=c.request;s.nextResearch=c.research;s.summary=(s.summary+'\n'+c.memory).slice(-2600);display.textContent=c.body;safeSave();renderState()}
+async function judge(token){const after=s.messages.length;if(s.reviews.some(x=>x.after===after))return;$('stageStatus').textContent='独立審査AIが完了条件を検査';let raw='';if(s.mode==='demo'){let r=completedRounds();const done=false;const data={decision:done?'READY':'CONTINUE',summary:done?'操作デモは終了例に到達しました。実在する顧客・出典・収益は一切検証していません。':'重大な不確実性が残るため、発言回数で終わらず次のラウンドへ進みます。',checks:{customer:done?'PASS':'UNKNOWN',competition:done?'PASS':'UNKNOWN',feasibility:done?'PASS':'UNKNOWN',economics:done?'PASS':'UNKNOWN',evidence:done?'PASS':'UNKNOWN',constraints:'PASS'},critical_gaps:done?[]:['本番での顧客の支払意思','競合との比較根拠','収益原価の実測'],next_target:'CEO',next_request:'前の発言を具体的な反証で改善する',next_research:'競合・価格・需要についてWebで確認できる資料',final_recommendation:'これは操作デモの判定です。実ビジネスの検証結果ではありません。'};raw=await maybeAI('',null,()=>{},JSON.stringify(data))}else{raw=await maybeAI(judgePrompt(),s.mapping.judge||'gpt-5.4-mini',()=>{},' ',{stream:false,max_tokens:1600})}
+ if(activeRun!==token)return;const review=parseJudge(raw);review.after=after;review.decisionActual=decideVerdict(review);if(review.decision==='READY'&&review.decisionActual!=='READY'){review.summary+=' 完了判定は規律チェック（調査件数・未解決課題・審査項目）により差し戻されました。'}s.reviews.push(review);s.openGaps=review.critical_gaps||[];s.violations=[...new Set([...(s.violations||[]),...(review.rule_violations||[])])].slice(-20);const violationSignature=(review.rule_violations||[]).slice().sort().join('|');s.violationStreak=violationSignature?(s.violationSignature===violationSignature?(s.violationStreak||0)+1:1):0;s.violationSignature=violationSignature;if(review.next_target)s.nextTarget=review.next_target;if(review.next_request)s.nextRequest=review.next_request;if(review.next_research)s.nextResearch=review.next_research;addReviewNode(review);const signature=(review.critical_gaps||[]).join('|').slice(0,220)+'|audited:'+((s.evidence||[]).filter(x=>x.verdict==='SECOND_SEARCH_SUPPORT').length);const changed=s.lastGapSignature!==signature;s.stall=changed?0:s.stall+1;s.lastGapSignature=signature;safeSave();renderReview();renderState();return review}
+function finalText(review,label){const checks=Object.entries(review.checks||{}).map(([key,v])=>'・'+({customer:'顧客の実需',competition:'競争優位性',feasibility:'技術・運営',economics:'収益性',evidence:'根拠',constraints:'必須条件'}[key]||key)+'：'+(v==='PASS'?'審査上PASS':v==='FAIL'?'未達':'未確認')).join('\n');return `【${label}】\n\n調査モード：${STRATEGIES[s.strategy||'import'].label}\n議題：${s.topic}\n\n審査の見解：\n${review.summary}\n\n判定項目：\n${checks}\n\n未解決の問題：\n${(review.critical_gaps||[]).map(x=>'・'+x).join('\n')||'審査AIは重大項目を挙げていません'}\n\n結論と次の検証：\n${review.final_recommendation}\n\n二次検索での支持候補（原文照合ではありません）：\n${(s.evidence||[]).filter(x=>x.verdict==='SECOND_SEARCH_SUPPORT').map(x=>'・'+x.claim+'\n  '+x.url).join('\n')||'なし'}\n\nルール違反の指摘：\n${(s.violations||[]).join('\n')||'なし'}\n\n参照候補URL：\n${s.sources.join('\n')||'未取得'}\n\n※審査はAIの判定です。URLの存在や検索結果だけで情報の正確性、事業成功、法令遵守を保証するものではありません。`}
+function pauseAs(reason,status='paused',review=null){s.status=status;s.stopReason=reason;if(review&&status==='done'){s.finalReport=finalText(review,s.mode==='demo'?'デモ上の完了':'審査AIの条件付き完了')}if(review&&status==='blocked'){s.finalReport=finalText(review,'追加情報が必要（未完了）')}safeSave();renderState();if(s.finalReport){$('outcome').classList.remove('hidden');$('outcome').scrollIntoView({behavior:'smooth',block:'nearest'})}}
+async function runLoop(token){if(busy||!s)return;busy=true;s.status='running';s.stopReason='';pauseRequested=false;reportRequested=false;safeSave();renderState();let caught=null;try{while(activeRun===token){if(pauseRequested){pauseAs('創業者が一時停止を要求しました');break}const i=s.messages.length;if(i===0&&s.researches.length===0){await (async()=>{for(const t of starterResearch(s.strategy||'import')){if(activeRun!==token||pauseRequested)break;await research(t.focus,token,t.kind)}})();if(pauseRequested)continue}
+ if(i>0&&i%4===0){if(!s.chairs.some(x=>x.after===i)){await chair(token);if(pauseRequested)continue}if(!s.reviews.some(x=>x.after===i)){const rev=await judge(token);if(activeRun!==token)break;if(pauseRequested){pauseAs('創業者による一時停止', 'paused', rev);break}if(rev.decisionActual==='READY'){pauseAs('必須チェックを満たしたため、審査AIが完了と判断しました。','done',rev);break}if(rev.decisionActual==='BLOCKED'){pauseAs('AIでは埋められない情報不足。追加資料または顧客ヒアリングが必要です。','blocked',rev);break}if(s.violationStreak>=2){pauseAs('同じ研究規律への違反が繰り返されました。議論を強制停止し、条件の再設定と修正が必要です。','blocked',rev);break}if(s.stall>=3){pauseAs('未解決課題に十分な進展がありません。同じ議論を続けず、外部証拠・別の顧客仮説が必要です。','blocked',rev);break}}
+ // Another research task is required at each new round, but only once before that round.
+ if(!s.researches.some(r=>r.before===i)){await research(s.nextResearch||'日本国内競合と顧客の支払意思について、直近の資料',token);if(pauseRequested)continue}}
+ await speaker(IDS[s.messages.length%4],token);
+ }
+ }catch(e){caught=e}finally{if(activeRun!==token){busy=false;return}busy=false;setActiveRole();if(caught){const isBudget=caught instanceof BudgetLimit;pauseAs(isBudget?'AI呼び出し上限に到達したため、安全停止しました。追加課金の可能性を確認してから再開してください。':'処理エラーで中断。未調査の項目は確認済み扱いにしません。');if(!isBudget)showModal('処理が中断しました',String(caught?.message||caught)+'\n会議録は保存されています。「再開」から続行できます。');}else if(s.status==='running'){pauseAs('処理が中断しました。再開できます。')}renderState()}}
+async function loginIfNeeded(){if(s.mode==='demo')return;if(!supported())throw Error('この環境ではPuter.jsの実AIを開始できません。HTTPSで公開したサイトから開くか、デモを使用してください。');try{await window.puter.auth.signIn()}catch(e){throw Error('Puterへのログインに失敗しました。ポップアップ許可とアカウント状態を確認してください。詳細: '+String(e.message||e))}}
+async function start(mode){if(busy)return;if(mode==='real'&&!supported()){showModal('実AIが接続できない理由',location.protocol==='file:'?'ダウンロードしたHTMLを直接開くとPuterの認証を使えません。ZIPを展開して「Macで起動.command」をダブルクリックし、http://localhost:8787 で開いてください。':'AI SDKが読み込めていません。ネット接続・ブラウザ拡張のブロック・Puterへの接続を確認し、ページを再読み込みしてください。');return}if(mode==='real'&&!window.__ARENA_PROBED__){showModal('AI接続を確認してください','最初に「① Puter AIに接続」で実際にAIが応答することを確認してください。');return}let next=fresh(mode);if(!next)return;s=next;pendingCues=[];let token=++activeRun;showArena();safeSave();try{await loginIfNeeded();if(activeRun!==token)return;if(mode==='real')s.mapping=await chooseModels();else s.mapping={CEO:'DEMO',COO:'DEMO',CTO:'DEMO',CFO:'DEMO',chair:'DEMO',judge:'DEMO',web:'DEMO'};safeSave();await runLoop(token)}catch(e){pauseAs('開始時エラーで中断');showModal('AI接続を開始できませんでした',String(e.message||e))}}
+function pause(){if(!busy)return;pauseRequested=true;renderState()}
+async function resume({moreBudget=false}={}){if(!s||busy||s.status==='done'&&!moreBudget)return;if(moreBudget||s.apiCalls>=s.apiBudget){s.apiBudget+=Number($('moreBudgetSelect').value||36)}s.status='paused';s.finalReport='';safeSave();showArena();let token=++activeRun;try{await loginIfNeeded();if(s.mode==='real'&&(!s.mapping||!s.mapping.CEO))s.mapping=await chooseModels();await runLoop(token)}catch(e){pauseAs('再開失敗');showModal('再開できませんでした',String(e.message||e))}}
+function showCurrentReview(){if(!s)return;const rev=lastReview();if(!rev){showModal('審査はまだ実施されていません','各役員の発言が一巡したところで独立審査AIが評価します。');return}s.finalReport=finalText(rev,s.status==='done'?'条件付き完了':s.status==='blocked'?'検証待ち':'現在時点の暫定評価');safeSave();renderState();$('outcome').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function restartWithInfo(){if(!s||busy)return;const extra=$('customCue').value.trim();if(extra){cue('新しい事実・制約：'+extra);$('customCue').value=''}resume({moreBudget:true})}
+function newMeeting(){if(busy){showModal('会議が進行中です','「一時停止」してから新しい会議に切り替えてください。');return}activeRun++;s=null;pendingCues=[];$('arenaView').classList.add('hidden');$('startView').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function downloadReport(){if(!s)return;const body=`# ARENA BOARDROOM LIVE 13.0\n検証モード: ${STRATEGIES[s.strategy||'import'].label}\n議題: ${s.topic}\n追加条件: ${s.rules||'なし'}\n\n## 研究規律\n${CONSTITUTION}\n\n## 外部調査\n${s.researches.map(x=>'['+(x.kind||'followup')+'] '+x.focus+'\n'+x.text).join('\n\n')}\n\n## 経営陣の議論\n${s.messages.map((m,i)=>(i+1)+'. '+m.who+'\n'+m.body).join('\n\n')}\n\n## 公開ページの原文取得状況（取得だけでは主張の真偽は未確認）\n${s.researches.flatMap(r=>(r.pageTexts||[]).map(x=>x.url+' / '+x.status+' / '+(x.reason||x.excerpt||'').slice(0,500))).join('\n')}\n\n## 二次検索の監査記録（原文照合ではない）\n${(s.evidence||[]).map(x=>JSON.stringify(x)).join('\n')}\n\n## ルール違反の指摘\n${(s.violations||[]).join('\n')||'なし'}\n\n## 審査記録\n${s.reviews.map(x=>JSON.stringify(x,null,2)).join('\n\n')}\n\n## 結論\n${s.finalReport||'現時点で未完了'}\n`;const blob=new Blob([body],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ARENA_BOARDROOM_調査記録.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('howBtn').onclick=()=>showModal('研究規律・使い方',CONSTITUTION+'\n\nAIが条件を満たすか審査し、足りなければ自動調査を続けます。一定のAPI利用量に達すると課金保護のため一時停止し、ユーザーの操作で再開できます。デモは架空でWeb検索なし。本番はHTTPS版 + Puterのログインが必要です。');
+$('modalClose').onclick=()=>$('overlay').classList.add('hidden');$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').classList.add('hidden')};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('overlay').classList.add('hidden')});
+$$('[data-topic]').forEach(b=>b.onclick=()=>{$('topicInput').value=EXAMPLES[b.dataset.topic];$('topicInput').focus()});
+$$('[data-target]').forEach(b=>b.onclick=()=>{target=b.dataset.target;$$('[data-target]').forEach(x=>x.classList.toggle('selected',x===b))});
+const cues={proof:'根拠不明の競合・数字を撤回し、事実・推測・未確認を区別してください。',challenge:'他の役員のもっとも強い主張に具体的に反論し、失敗条件を示してください。',pivot:'条件を守りながら、論点が進む事業ピボット・代替戦略を検討してください。'};
+$$('[data-cue]').forEach(b=>b.onclick=()=>cue(cues[b.dataset.cue]));$('customCueBtn').onclick=()=>{const t=$('customCue').value.trim();if(!t)return;cue(t);$('customCue').value=''};
+$('demoBtn').onclick=()=>start('demo');$('liveBtn').onclick=()=>{if(!window.__ARENA_PROBED__){showModal('まずAIに接続してください','上の「① Puter AIに接続」でPuterログインとAIの応答を確認してください。');return}start('real')};$('pauseBtn').onclick=pause;$('resumeBtn').onclick=()=>resume();$('finishBtn').onclick=showCurrentReview;$('extendBtn').onclick=restartWithInfo;$('rejudgeBtn').onclick=showCurrentReview;$('newBtn').onclick=newMeeting;$('copyBtn').onclick=downloadReport;
+
+function drawKnowledge(){const wrap=$('knowledgeGrid');if(!wrap)return;wrap.replaceChildren();for(const role of ['ALL','CEO','COO','CTO','CFO']){const card=document.createElement('section');card.className='knowledgeGroup';const h=document.createElement('h3');h.textContent=role==='ALL'?'共通・日本市場':role+' の研究基準';card.append(h);for(const x of KNOWLEDGE.filter(x=>x.role===role)){const link=document.createElement('a');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';link.className='knowledgeLink';const n=document.createElement('b');n.textContent=x.title;const a=document.createElement('small');a.textContent=x.author+' · '+x.principle;link.append(n,a);card.append(link)}wrap.append(card)}}
+drawKnowledge();
+if(location.protocol==='file:')document.getElementById('probeResult').textContent='⚠ HTMLファイルの直接表示ではPuterに接続できません。HTTPSで公開されたURLから開いてください。';$('topicInput').value=EXAMPLES.business;$('rulesInput').value='日本展開を前提に、国内競合・実需・既存支出・料金・採算・普通のAIとの差別化を必ず検証。未確認事項を断定しない。';renderHistory();checkConnection();setTimeout(checkConnection,3000);
+})();
+
+</script>
+<script>
+(function(){
+const btn=document.getElementById('probeBtn'),result=document.getElementById('probeResult');
+if(!btn||!result)return;
+const msg=(t,color)=>{result.textContent=t;if(color)result.style.color=color;};
+btn.addEventListener('click',async function(){
+ if(btn.disabled)return;btn.disabled=true;btn.textContent='接続確認中…';msg('認証画面が開いた場合はPuterにログインしてください。');
+ try{
+  if(location.protocol==='file:')throw Error('HTMLの直接表示では認証できません。「Macで起動.command」を使ってlocalhostから開いてください。');
+  if(!window.puter?.ai?.chat||!window.puter?.auth?.signIn)throw Error('Puter SDKが未ロードです。ネット接続、広告ブロック・ブラウザ設定を確認してください。');
+  await window.puter.auth.signIn();
+  let model='openai/gpt-6-luna';
+  try{const models=await Promise.race([window.puter.ai.listModels(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('タイムアウト')),10000))]);
+   if(Array.isArray(models)){const found=models.find(x=>String(x.id||x.puterId||'').includes('gpt-6-luna'));if(found)model=found.puterId||found.id;}
+  }catch(e){ /* listModels unavailable: try the documented fallback */ }
+  const r=await window.puter.ai.chat('「接続確認完了」の7文字だけを出力してください。',{model,max_tokens:90,stream:false});
+  const raw=r?.message?.content??r?.text??r?.content??r;
+  const reply=typeof raw==='string'?raw:JSON.stringify(raw);
+  if(!reply||reply.length<2||reply.includes('[object Object]'))throw Error('AIの応答が有効なテキストではありません。');
+  window.__ARENA_PROBED__=true;document.getElementById('liveBtn').disabled=false;document.getElementById('liveBtn').removeAttribute('title');msg('✓ 実際のAIから応答を受信しました：'+reply.replace(/\s+/g,' ').slice(0,100),'#17623e');
+  btn.textContent='✓ AI接続成功';
+ }catch(e){
+  msg('✕ 接続失敗：'+String(e?.message||e).slice(0,330),'#9b2525');
+  btn.textContent='再テスト';
+ }finally{btn.disabled=false;}
+});
+})();
+</script>
+
+<script>
+(function(){
+ const btn=document.getElementById('publishBtn'),out=document.getElementById('publishResult');
+ if(!btn||!out)return;
+ function info(text,color){out.textContent=text;if(color)out.style.color=color;}
+ btn.addEventListener('click',async()=>{
+  if(btn.disabled)return;
+  if(!confirm('このアプリ本体のHTMLをPuterの公開サーバーへアップロードし、誰でもアクセスできるHTTPS URLを発行します。公開アプリのHTMLは第三者が閲覧可能です。会議履歴・入力した議題は含めません。公開しますか？'))return;
+  btn.disabled=true;info('Puterにログインして公開用ファイルを転送しています…');
+  try{
+   if(location.protocol==='file:')throw Error('Macで起動.command からブラウザを開いてください。');
+   if(!window.puter?.hosting?.create||!window.puter?.fs?.mkdir||!window.puter?.fs?.write)throw Error('Puterの公開機能に接続できません。');
+   await window.puter.auth.signIn();
+   const res=await fetch('/index.html',{cache:'no-store'});
+   if(!res.ok)throw Error('アプリ本体が取得できません。HTTP '+res.status);
+   const html=await res.text();
+   if(!html.includes('ARENA BOARDROOM LIVE 13.0')||!html.includes('researchPrompt'))throw Error('公開用のアプリ本体を確認できません。');
+   const dir='arena-boardroom-'+Math.random().toString(36).slice(2,10);
+   await window.puter.fs.mkdir(dir);
+   await window.puter.fs.write(dir+'/index.html',html);
+   let site=null;
+   for(let k=0;k<3;k++){
+    let name='arena-boardroom-'+Math.random().toString(36).slice(2,10);
+    try{site=await window.puter.hosting.create(name,dir);break}catch(e){if(k===2)throw e;}
+   }
+   const url='https://'+site.subdomain+'.puter.site';
+   out.replaceChildren();const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='公開完了：'+url;
+   a.style.color='#0d734d';a.style.textDecoration='underline';out.append(a);
+   btn.textContent='✓ 公開完了';
+  }catch(e){info('✕ 公開失敗：'+String(e?.message||e).slice(0,280),'#9b2525');btn.textContent='② 公開URLを再試行';}
+  finally{btn.disabled=false;}
+ });
+})();
+</script>
+</body></html>
